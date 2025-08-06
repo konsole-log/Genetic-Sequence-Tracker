@@ -30,56 +30,394 @@ public class AdminDashboard extends javax.swing.JFrame {
 
         adminBodyPanel = new javax.swing.JPanel();
         adminTopPanel = new javax.swing.JPanel();
+        adminNameLabel = new javax.swing.JLabel();
+        userIdLabel = new javax.swing.JLabel();
+        usernameLabel = new javax.swing.JLabel();
+        roleLabel = new javax.swing.JLabel();
+        useridTextField = new javax.swing.JTextField();
+        usernameTextField = new javax.swing.JTextField();
+        roleTextField = new javax.swing.JTextField();
+        adduserButton = new javax.swing.JButton();
+        removeUserButton = new javax.swing.JButton();
+        updateroleButton = new javax.swing.JButton();
         adminSearchLabel = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
+        searchUserTextField = new javax.swing.JTextField();
+        userTableScrollPane = new javax.swing.JScrollPane();
+        userTable = new javax.swing.JTable();
+        userTableLabel = new javax.swing.JLabel();
+        sequencescrollPane = new javax.swing.JScrollPane();
+        sequenceTable = new javax.swing.JTable();
+        sequenceTableLabel = new javax.swing.JLabel();
+        updateUserButton = new javax.swing.JButton();
+        adminSearchLabel1 = new javax.swing.JLabel();
+        sequenceNameLabel = new javax.swing.JLabel();
+        sequenceLabel = new javax.swing.JLabel();
+        searchSequenceTextField = new javax.swing.JTextField();
+        sequenceNameTextField = new javax.swing.JTextField();
+        sequenceTextField = new javax.swing.JTextField();
+        addSequenceButton = new javax.swing.JButton();
+        removeSequenceButton = new javax.swing.JButton();
+        updateSequenceButton1 = new javax.swing.JButton();
+        exportCSVButton = new javax.swing.JButton();
+        visualiseSequenceButton = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setName("AdminFrame"); // NOI18N
 
         adminBodyPanel.setBackground(new java.awt.Color(255, 252, 232));
+        adminBodyPanel.setForeground(new java.awt.Color(0, 0, 0));
 
         adminTopPanel.setBackground(new java.awt.Color(0, 0, 0));
         adminTopPanel.setPreferredSize(new java.awt.Dimension(900, 50));
 
-        adminSearchLabel.setText("Search");
-
-        jTextField1.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jTextField1ActionPerformed(evt);
-            }
-        });
+        adminNameLabel.setText("Admin Name");
 
         javax.swing.GroupLayout adminTopPanelLayout = new javax.swing.GroupLayout(adminTopPanel);
         adminTopPanel.setLayout(adminTopPanelLayout);
         adminTopPanelLayout.setHorizontalGroup(
             adminTopPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(adminTopPanelLayout.createSequentialGroup()
-                .addGap(19, 19, 19)
-                .addComponent(adminSearchLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(763, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, adminTopPanelLayout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(adminNameLabel)
+                .addGap(25, 25, 25))
         );
         adminTopPanelLayout.setVerticalGroup(
             adminTopPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, adminTopPanelLayout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(adminTopPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(adminSearchLabel, javax.swing.GroupLayout.DEFAULT_SIZE, 38, Short.MAX_VALUE)
-                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(adminNameLabel)
                 .addContainerGap())
         );
+
+        userIdLabel.setBackground(new java.awt.Color(255, 252, 232));
+        userIdLabel.setFont(new java.awt.Font("Lilita One", 0, 14)); // NOI18N
+        userIdLabel.setForeground(new java.awt.Color(0, 0, 0));
+        userIdLabel.setText("User Id");
+
+        usernameLabel.setBackground(new java.awt.Color(255, 252, 232));
+        usernameLabel.setFont(new java.awt.Font("Lilita One", 0, 14)); // NOI18N
+        usernameLabel.setForeground(new java.awt.Color(0, 0, 0));
+        usernameLabel.setText("Username");
+
+        roleLabel.setBackground(new java.awt.Color(255, 252, 232));
+        roleLabel.setFont(new java.awt.Font("Lilita One", 0, 14)); // NOI18N
+        roleLabel.setForeground(new java.awt.Color(0, 0, 0));
+        roleLabel.setText("Role");
+
+        useridTextField.setBackground(new java.awt.Color(255, 252, 232));
+        useridTextField.setFont(new java.awt.Font("Lilita One", 0, 14)); // NOI18N
+        useridTextField.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
+        useridTextField.setMinimumSize(new java.awt.Dimension(0, 0));
+        useridTextField.setPreferredSize(new java.awt.Dimension(68, 30));
+
+        usernameTextField.setBackground(new java.awt.Color(255, 252, 232));
+        usernameTextField.setFont(new java.awt.Font("Lilita One", 0, 14)); // NOI18N
+        usernameTextField.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
+        usernameTextField.setMinimumSize(new java.awt.Dimension(0, 0));
+        usernameTextField.setPreferredSize(new java.awt.Dimension(68, 30));
+
+        roleTextField.setBackground(new java.awt.Color(255, 252, 232));
+        roleTextField.setFont(new java.awt.Font("Lilita One", 0, 14)); // NOI18N
+        roleTextField.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
+        roleTextField.setMinimumSize(new java.awt.Dimension(0, 0));
+        roleTextField.setPreferredSize(new java.awt.Dimension(68, 30));
+
+        adduserButton.setBackground(new java.awt.Color(0, 0, 0));
+        adduserButton.setFont(new java.awt.Font("Lilita One", 0, 14)); // NOI18N
+        adduserButton.setForeground(new java.awt.Color(255, 252, 232));
+        adduserButton.setText("Add user");
+        adduserButton.setPreferredSize(new java.awt.Dimension(89, 30));
+        adduserButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                adduserButtonActionPerformed(evt);
+            }
+        });
+
+        removeUserButton.setBackground(new java.awt.Color(0, 0, 0));
+        removeUserButton.setFont(new java.awt.Font("Lilita One", 0, 14)); // NOI18N
+        removeUserButton.setForeground(new java.awt.Color(255, 252, 232));
+        removeUserButton.setText("Remove User");
+        removeUserButton.setPreferredSize(new java.awt.Dimension(113, 30));
+        removeUserButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                removeUserButtonActionPerformed(evt);
+            }
+        });
+
+        updateroleButton.setBackground(new java.awt.Color(0, 0, 0));
+        updateroleButton.setFont(new java.awt.Font("Lilita One", 0, 14)); // NOI18N
+        updateroleButton.setForeground(new java.awt.Color(255, 252, 232));
+        updateroleButton.setText("Update Role");
+        updateroleButton.setPreferredSize(new java.awt.Dimension(108, 30));
+
+        adminSearchLabel.setFont(new java.awt.Font("Lilita One", 0, 14)); // NOI18N
+        adminSearchLabel.setForeground(new java.awt.Color(0, 0, 0));
+        adminSearchLabel.setText("Search");
+
+        searchUserTextField.setBackground(new java.awt.Color(255, 252, 232));
+        searchUserTextField.setFont(new java.awt.Font("Lilita One", 0, 14)); // NOI18N
+        searchUserTextField.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
+        searchUserTextField.setPreferredSize(new java.awt.Dimension(77, 30));
+
+        userTable.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        userTableScrollPane.setViewportView(userTable);
+
+        userTableLabel.setFont(new java.awt.Font("Lilita One", 0, 14)); // NOI18N
+        userTableLabel.setForeground(new java.awt.Color(0, 0, 0));
+        userTableLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        userTableLabel.setText("USER TABLE");
+
+        sequenceTable.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        sequencescrollPane.setViewportView(sequenceTable);
+
+        sequenceTableLabel.setFont(new java.awt.Font("Lilita One", 0, 14)); // NOI18N
+        sequenceTableLabel.setForeground(new java.awt.Color(0, 0, 0));
+        sequenceTableLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        sequenceTableLabel.setText("SEQUENCE TABLE");
+
+        updateUserButton.setBackground(new java.awt.Color(0, 0, 0));
+        updateUserButton.setFont(new java.awt.Font("Lilita One", 0, 14)); // NOI18N
+        updateUserButton.setForeground(new java.awt.Color(255, 252, 232));
+        updateUserButton.setText("Update User");
+        updateUserButton.setPreferredSize(new java.awt.Dimension(109, 30));
+        updateUserButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                updateUserButtonActionPerformed(evt);
+            }
+        });
+
+        adminSearchLabel1.setFont(new java.awt.Font("Lilita One", 0, 14)); // NOI18N
+        adminSearchLabel1.setForeground(new java.awt.Color(0, 0, 0));
+        adminSearchLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        adminSearchLabel1.setText("Search");
+
+        sequenceNameLabel.setBackground(new java.awt.Color(255, 252, 232));
+        sequenceNameLabel.setFont(new java.awt.Font("Lilita One", 0, 14)); // NOI18N
+        sequenceNameLabel.setForeground(new java.awt.Color(0, 0, 0));
+        sequenceNameLabel.setText("Sequence Name");
+
+        sequenceLabel.setBackground(new java.awt.Color(255, 252, 232));
+        sequenceLabel.setFont(new java.awt.Font("Lilita One", 0, 14)); // NOI18N
+        sequenceLabel.setForeground(new java.awt.Color(0, 0, 0));
+        sequenceLabel.setText("Sequence");
+
+        searchSequenceTextField.setBackground(new java.awt.Color(255, 252, 232));
+        searchSequenceTextField.setFont(new java.awt.Font("Lilita One", 0, 14)); // NOI18N
+        searchSequenceTextField.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
+        searchSequenceTextField.setPreferredSize(new java.awt.Dimension(77, 30));
+
+        sequenceNameTextField.setBackground(new java.awt.Color(255, 252, 232));
+        sequenceNameTextField.setFont(new java.awt.Font("Lilita One", 0, 14)); // NOI18N
+        sequenceNameTextField.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
+        sequenceNameTextField.setMinimumSize(new java.awt.Dimension(0, 0));
+        sequenceNameTextField.setPreferredSize(new java.awt.Dimension(68, 30));
+
+        sequenceTextField.setBackground(new java.awt.Color(255, 252, 232));
+        sequenceTextField.setFont(new java.awt.Font("Lilita One", 0, 14)); // NOI18N
+        sequenceTextField.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
+        sequenceTextField.setMinimumSize(new java.awt.Dimension(0, 0));
+        sequenceTextField.setPreferredSize(new java.awt.Dimension(68, 30));
+
+        addSequenceButton.setBackground(new java.awt.Color(0, 0, 0));
+        addSequenceButton.setFont(new java.awt.Font("Lilita One", 0, 14)); // NOI18N
+        addSequenceButton.setForeground(new java.awt.Color(255, 252, 232));
+        addSequenceButton.setText("Add Sequence");
+        addSequenceButton.setPreferredSize(new java.awt.Dimension(121, 30));
+        addSequenceButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                addSequenceButtonActionPerformed(evt);
+            }
+        });
+
+        removeSequenceButton.setBackground(new java.awt.Color(0, 0, 0));
+        removeSequenceButton.setFont(new java.awt.Font("Lilita One", 0, 14)); // NOI18N
+        removeSequenceButton.setForeground(new java.awt.Color(255, 252, 232));
+        removeSequenceButton.setText("Remove Sequence");
+        removeSequenceButton.setPreferredSize(new java.awt.Dimension(144, 30));
+        removeSequenceButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                removeSequenceButtonActionPerformed(evt);
+            }
+        });
+
+        updateSequenceButton1.setBackground(new java.awt.Color(0, 0, 0));
+        updateSequenceButton1.setFont(new java.awt.Font("Lilita One", 0, 14)); // NOI18N
+        updateSequenceButton1.setForeground(new java.awt.Color(255, 252, 232));
+        updateSequenceButton1.setText("Update Sequence");
+        updateSequenceButton1.setToolTipText("");
+        updateSequenceButton1.setPreferredSize(new java.awt.Dimension(140, 30));
+        updateSequenceButton1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                updateSequenceButton1ActionPerformed(evt);
+            }
+        });
+
+        exportCSVButton.setBackground(new java.awt.Color(101, 155, 94));
+        exportCSVButton.setFont(new java.awt.Font("Lilita One", 0, 18)); // NOI18N
+        exportCSVButton.setForeground(new java.awt.Color(255, 252, 232));
+        exportCSVButton.setText("Export To CSV");
+        exportCSVButton.setAlignmentY(0.0F);
+        exportCSVButton.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 2, true));
+        exportCSVButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                exportCSVButtonActionPerformed(evt);
+            }
+        });
+
+        visualiseSequenceButton.setBackground(new java.awt.Color(124, 127, 101));
+        visualiseSequenceButton.setFont(new java.awt.Font("Lilita One", 0, 18)); // NOI18N
+        visualiseSequenceButton.setForeground(new java.awt.Color(255, 252, 232));
+        visualiseSequenceButton.setText("Visualise Sequence");
+        visualiseSequenceButton.setToolTipText("");
+        visualiseSequenceButton.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 2, true));
+        visualiseSequenceButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                visualiseSequenceButtonActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout adminBodyPanelLayout = new javax.swing.GroupLayout(adminBodyPanel);
         adminBodyPanel.setLayout(adminBodyPanelLayout);
         adminBodyPanelLayout.setHorizontalGroup(
             adminBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(adminTopPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(adminTopPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 1006, Short.MAX_VALUE)
+            .addGroup(adminBodyPanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(adminBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(sequenceTableLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(userTableLabel, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(userTableScrollPane, javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(sequencescrollPane, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 467, Short.MAX_VALUE))
+                .addGroup(adminBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(adminBodyPanelLayout.createSequentialGroup()
+                        .addGap(11, 11, 11)
+                        .addGroup(adminBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(sequenceNameLabel)
+                            .addComponent(adminSearchLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(sequenceLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 97, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(adminBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(sequenceTextField, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(sequenceNameTextField, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(searchSequenceTextField, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addGroup(adminBodyPanelLayout.createSequentialGroup()
+                                .addComponent(addSequenceButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(removeSequenceButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addGap(2, 2, 2)
+                                .addComponent(updateSequenceButton1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                    .addGroup(adminBodyPanelLayout.createSequentialGroup()
+                        .addGap(340, 340, 340)
+                        .addGroup(adminBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(visualiseSequenceButton, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(exportCSVButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                    .addGroup(adminBodyPanelLayout.createSequentialGroup()
+                        .addGap(7, 7, 7)
+                        .addGroup(adminBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(roleLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(usernameLabel)
+                            .addComponent(userIdLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(adminSearchLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(adminBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(adminBodyPanelLayout.createSequentialGroup()
+                                .addGroup(adminBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(updateUserButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(adduserButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(adminBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(updateroleButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(removeUserButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                            .addComponent(roleTextField, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(usernameTextField, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(useridTextField, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(searchUserTextField, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                .addContainerGap())
         );
         adminBodyPanelLayout.setVerticalGroup(
             adminBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(adminBodyPanelLayout.createSequentialGroup()
-                .addComponent(adminTopPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 450, Short.MAX_VALUE))
+                .addComponent(adminTopPanel, 34, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(userTableLabel)
+                .addGap(2, 2, 2)
+                .addGroup(adminBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(adminBodyPanelLayout.createSequentialGroup()
+                        .addComponent(userTableScrollPane, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
+                        .addGap(18, 18, 18)
+                        .addComponent(sequenceTableLabel))
+                    .addGroup(adminBodyPanelLayout.createSequentialGroup()
+                        .addGroup(adminBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(searchUserTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(adminSearchLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(11, 11, 11)
+                        .addGroup(adminBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(useridTextField, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(userIdLabel))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(adminBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(usernameLabel)
+                            .addComponent(usernameTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(adminBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(roleTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(roleLabel))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(adminBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(adduserButton, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(updateroleButton, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(18, 18, 18)
+                        .addGroup(adminBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(removeUserButton, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(updateUserButton, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(0, 6, Short.MAX_VALUE)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(adminBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(adminBodyPanelLayout.createSequentialGroup()
+                        .addComponent(sequencescrollPane, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
+                        .addGap(43, 43, 43))
+                    .addGroup(adminBodyPanelLayout.createSequentialGroup()
+                        .addGroup(adminBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(searchSequenceTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(adminSearchLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(adminBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(sequenceNameTextField, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(sequenceNameLabel))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(adminBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(sequenceTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(sequenceLabel))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(adminBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(addSequenceButton, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(removeSequenceButton, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(updateSequenceButton1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 22, Short.MAX_VALUE)
+                        .addComponent(exportCSVButton, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(visualiseSequenceButton, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap())))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -96,9 +434,41 @@ public class AdminDashboard extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
+    private void adduserButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_adduserButtonActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField1ActionPerformed
+    }//GEN-LAST:event_adduserButtonActionPerformed
+
+    private void removeUserButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_removeUserButtonActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_removeUserButtonActionPerformed
+
+    private void updateUserButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_updateUserButtonActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_updateUserButtonActionPerformed
+
+    private void addSequenceButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addSequenceButtonActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_addSequenceButtonActionPerformed
+
+    private void removeSequenceButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_removeSequenceButtonActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_removeSequenceButtonActionPerformed
+
+    private void updateSequenceButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_updateSequenceButton1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_updateSequenceButton1ActionPerformed
+
+    private void exportCSVButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_exportCSVButtonActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_exportCSVButtonActionPerformed
+
+    private void visualiseSequenceButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_visualiseSequenceButtonActionPerformed
+        // TODO add your handling code here:
+//        tableScrollPanel.setVisible(false);
+//        addSequenceButton.setVisible(false);
+//        deleteSequenceButton.setVisible(false);
+//        editSequenceButton.setVisible(false);
+    }//GEN-LAST:event_visualiseSequenceButtonActionPerformed
 
     /**
      * @param args the command line arguments
@@ -126,9 +496,37 @@ public class AdminDashboard extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton addSequenceButton;
+    private javax.swing.JButton adduserButton;
     private javax.swing.JPanel adminBodyPanel;
+    private javax.swing.JLabel adminNameLabel;
     private javax.swing.JLabel adminSearchLabel;
+    private javax.swing.JLabel adminSearchLabel1;
     private javax.swing.JPanel adminTopPanel;
-    private javax.swing.JTextField jTextField1;
+    private javax.swing.JButton exportCSVButton;
+    private javax.swing.JButton removeSequenceButton;
+    private javax.swing.JButton removeUserButton;
+    private javax.swing.JLabel roleLabel;
+    private javax.swing.JTextField roleTextField;
+    private javax.swing.JTextField searchSequenceTextField;
+    private javax.swing.JTextField searchUserTextField;
+    private javax.swing.JLabel sequenceLabel;
+    private javax.swing.JLabel sequenceNameLabel;
+    private javax.swing.JTextField sequenceNameTextField;
+    private javax.swing.JTable sequenceTable;
+    private javax.swing.JLabel sequenceTableLabel;
+    private javax.swing.JTextField sequenceTextField;
+    private javax.swing.JScrollPane sequencescrollPane;
+    private javax.swing.JButton updateSequenceButton1;
+    private javax.swing.JButton updateUserButton;
+    private javax.swing.JButton updateroleButton;
+    private javax.swing.JLabel userIdLabel;
+    private javax.swing.JTable userTable;
+    private javax.swing.JLabel userTableLabel;
+    private javax.swing.JScrollPane userTableScrollPane;
+    private javax.swing.JTextField useridTextField;
+    private javax.swing.JLabel usernameLabel;
+    private javax.swing.JTextField usernameTextField;
+    private javax.swing.JButton visualiseSequenceButton;
     // End of variables declaration//GEN-END:variables
 }

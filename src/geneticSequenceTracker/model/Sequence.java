@@ -5,18 +5,22 @@
 package geneticSequenceTracker.model;
 
 public class Sequence {
+
     private int seqId;
     private String sequenceName;
+    private String sequence;
     private String sequenceOwner;
 
-    public Sequence(int seqId, String sequenceName, String sequenceOwner) {
+    public Sequence(int seqId, String sequenceName, String sequence, String sequenceOwner) {
         this.seqId = seqId;
         this.sequenceName = sequenceName;
+        this.sequence = sequence;
         this.sequenceOwner = sequenceOwner;
     }
 
-    public Sequence(String sequenceName, String sequenceOwner) {
+    public Sequence(String sequenceName, String sequence, String sequenceOwner) {
         this.sequenceName = sequenceName;
+        this.sequence = sequence;
         this.sequenceOwner = sequenceOwner;
     }
 
@@ -44,11 +48,17 @@ public class Sequence {
         this.sequenceOwner = sequenceOwner;
     }
 
+    public String getSequence() {
+        return sequence;
+    }
+
+    public void setSequence(String sequence) {
+        this.sequence = sequence;
+    }
+
     @Override
     public String toString() {
-        return "Sequence{" + "seqId=" + seqId + ", sequenceName=" + sequenceName + ", sequenceOwner=" + sequenceOwner + '}';
+        return "Sequence{" + "seqId=" + seqId + ", sequenceName=" + sequenceName + ", sequence=" + sequence + ", sequenceOwner=" + sequenceOwner + '}';
     }
-    
-    
-    
+
 }

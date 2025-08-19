@@ -4,23 +4,30 @@
  */
 package geneticSequenceTracker.ui;
 
-import java.awt.Color;
+import geneticSequenceTracker.DAO.SequenceDAO;
+import geneticSequenceTracker.DAO.UserDAO;
+import geneticSequenceTracker.DAOImpl.SequenceDAOImpl;
+import geneticSequenceTracker.DAOImpl.UserDAOImpl;
+import geneticSequenceTracker.model.User;
+import java.sql.SQLException;
+import javax.swing.BorderFactory;
 import javax.swing.JOptionPane;
+import javax.swing.JTextField;
 
 /**
  *
  * @author HP
  */
 public class LoginFrame extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(LoginFrame.class.getName());
 
-    /**
-     * Creates new form LoginFrame
-     */
+    UserDAO userdao = new UserDAOImpl();
+
     public LoginFrame() {
         initComponents();
         setLocationRelativeTo(null);
+        setUpPaddingInTextField();
     }
 
     /**
@@ -40,9 +47,11 @@ public class LoginFrame extends javax.swing.JFrame {
         usernameTextField = new javax.swing.JTextField();
         loginButton = new javax.swing.JButton();
         passwordTextField = new javax.swing.JTextField();
+        signUpLabelButton = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(800, 500));
+        setPreferredSize(new java.awt.Dimension(900, 600));
         setResizable(false);
         setSize(new java.awt.Dimension(800, 500));
 
@@ -60,16 +69,16 @@ public class LoginFrame extends javax.swing.JFrame {
         loginTitlePanelLayout.setHorizontalGroup(
             loginTitlePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, loginTitlePanelLayout.createSequentialGroup()
-                .addContainerGap(190, Short.MAX_VALUE)
+                .addContainerGap(239, Short.MAX_VALUE)
                 .addComponent(logintitleLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 443, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(167, 167, 167))
+                .addGap(218, 218, 218))
         );
         loginTitlePanelLayout.setVerticalGroup(
             loginTitlePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, loginTitlePanelLayout.createSequentialGroup()
-                .addContainerGap(51, Short.MAX_VALUE)
+                .addContainerGap(46, Short.MAX_VALUE)
                 .addComponent(logintitleLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(23, 23, 23))
+                .addGap(28, 28, 28))
         );
 
         getContentPane().add(loginTitlePanel, java.awt.BorderLayout.PAGE_START);
@@ -122,6 +131,23 @@ public class LoginFrame extends javax.swing.JFrame {
             }
         });
 
+        signUpLabelButton.setBackground(new java.awt.Color(255, 252, 232));
+        signUpLabelButton.setFont(new java.awt.Font("Lilita One", 1, 18)); // NOI18N
+        signUpLabelButton.setForeground(new java.awt.Color(0, 0, 0));
+        signUpLabelButton.setText("don't have account? Signup");
+        signUpLabelButton.setBorder(null);
+        signUpLabelButton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        signUpLabelButton.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseReleased(java.awt.event.MouseEvent evt) {
+                signUpLabelButtonMouseReleased(evt);
+            }
+        });
+        signUpLabelButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                signUpLabelButtonActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout logininfoPanelLayout = new javax.swing.GroupLayout(logininfoPanel);
         logininfoPanel.setLayout(logininfoPanelLayout);
         logininfoPanelLayout.setHorizontalGroup(
@@ -129,19 +155,20 @@ public class LoginFrame extends javax.swing.JFrame {
             .addGroup(logininfoPanelLayout.createSequentialGroup()
                 .addGap(183, 183, 183)
                 .addGroup(logininfoPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(logininfoPanelLayout.createSequentialGroup()
-                        .addComponent(passwordLabel)
-                        .addGap(18, 18, 18)
-                        .addComponent(passwordTextField, javax.swing.GroupLayout.DEFAULT_SIZE, 353, Short.MAX_VALUE))
+                    .addComponent(signUpLabelButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(logininfoPanelLayout.createSequentialGroup()
                         .addComponent(usernameLabel)
                         .addGap(18, 18, 18)
-                        .addComponent(usernameTextField)))
+                        .addComponent(usernameTextField))
+                    .addGroup(logininfoPanelLayout.createSequentialGroup()
+                        .addComponent(passwordLabel)
+                        .addGap(18, 18, 18)
+                        .addComponent(passwordTextField, javax.swing.GroupLayout.DEFAULT_SIZE, 453, Short.MAX_VALUE)))
                 .addGap(169, 169, 169))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, logininfoPanelLayout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(loginButton, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(341, 341, 341))
+                .addGap(390, 390, 390))
         );
         logininfoPanelLayout.setVerticalGroup(
             logininfoPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -154,9 +181,11 @@ public class LoginFrame extends javax.swing.JFrame {
                 .addGroup(logininfoPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(passwordLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(passwordTextField, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 53, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 56, Short.MAX_VALUE)
                 .addComponent(loginButton, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(20, 20, 20))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(signUpLabelButton, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(51, 51, 51))
         );
 
         getContentPane().add(logininfoPanel, java.awt.BorderLayout.CENTER);
@@ -168,13 +197,39 @@ public class LoginFrame extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_usernameTextFieldActionPerformed
 
+    private void setUpPaddingInTextField(){
+        setUpBorderFactory(usernameTextField);
+        setUpBorderFactory(passwordTextField);
+    }
+    private void setUpBorderFactory(JTextField textField) {
+        textField.setBorder(BorderFactory.createCompoundBorder(
+                textField.getBorder(),
+                BorderFactory.createEmptyBorder(5, 10, 5, 5)));
+    }
     private void loginButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_loginButtonActionPerformed
-        // TODO add your handling code here:
-        String uname = usernameTextField.getText();
-        new ClientDashboard(uname).setVisible(true);
-        dispose();
-        
-        
+        try {
+            // TODO add your handling code here:
+            String username = usernameTextField.getText();
+            String password = passwordTextField.getText();
+            UserDAO userdao = new UserDAOImpl();
+            User user = userdao.getUserByUsername(username);
+            SequenceDAO sequencedao = new SequenceDAOImpl();
+            if (user != null && password.equals(user.getPassword())) {
+                dispose();
+                if (user.isAdmin()) {
+                    AdminDashboard adm = new AdminDashboard(user,userdao,sequencedao);
+                    adm.setVisible(true);
+                } else {
+                    ClientDashboard cdm = new ClientDashboard(user,sequencedao);
+                    cdm.setVisible(true);
+                }
+            } else {
+                JOptionPane.showMessageDialog(this, "Invalid login!");
+            }
+        } catch (SQLException | ClassNotFoundException ex) {
+            //            System.getLogger(LoginFrame.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+            JOptionPane.showMessageDialog(this, ex.getMessage());
+        }
     }//GEN-LAST:event_loginButtonActionPerformed
 
     private void passwordTextFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_passwordTextFieldActionPerformed
@@ -182,10 +237,18 @@ public class LoginFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_passwordTextFieldActionPerformed
 
     private void loginButtonMouseReleased(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_loginButtonMouseReleased
-       // TODO add your handling code here:
+        // TODO add your handling code here:
     }//GEN-LAST:event_loginButtonMouseReleased
 
-    
+    private void signUpLabelButtonMouseReleased(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_signUpLabelButtonMouseReleased
+        // TODO add your handling code here:
+
+    }//GEN-LAST:event_signUpLabelButtonMouseReleased
+
+    private void signUpLabelButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_signUpLabelButtonActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_signUpLabelButtonActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -197,6 +260,7 @@ public class LoginFrame extends javax.swing.JFrame {
     private javax.swing.JLabel logintitleLabel;
     private javax.swing.JLabel passwordLabel;
     private javax.swing.JTextField passwordTextField;
+    private javax.swing.JButton signUpLabelButton;
     private javax.swing.JLabel usernameLabel;
     private javax.swing.JTextField usernameTextField;
     // End of variables declaration//GEN-END:variables

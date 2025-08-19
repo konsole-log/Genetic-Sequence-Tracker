@@ -9,16 +9,18 @@ public class Sequence {
     private int seqId;
     private String sequenceName;
     private String sequence;
-    private String sequenceOwner;
-
-    public Sequence(int seqId, String sequenceName, String sequence, String sequenceOwner) {
+    private int sequenceOwner;
+    public Sequence(){
+        
+    }
+    public Sequence(int seqId, String sequenceName, String sequence, int sequenceOwner) {
         this.seqId = seqId;
         this.sequenceName = sequenceName;
         this.sequence = sequence;
         this.sequenceOwner = sequenceOwner;
     }
 
-    public Sequence(String sequenceName, String sequence, String sequenceOwner) {
+    public Sequence(String sequenceName, String sequence, int sequenceOwner) {
         this.sequenceName = sequenceName;
         this.sequence = sequence;
         this.sequenceOwner = sequenceOwner;
@@ -40,11 +42,11 @@ public class Sequence {
         this.sequenceName = sequenceName;
     }
 
-    public String getSequenceOwner() {
+    public int getSequenceOwner() {
         return sequenceOwner;
     }
 
-    public void setSequenceOwner(String sequenceOwner) {
+    public void setSequenceOwner(int sequenceOwner) {
         this.sequenceOwner = sequenceOwner;
     }
 
@@ -58,7 +60,7 @@ public class Sequence {
 
     @Override
     public String toString() {
-        return "Sequence{" + "seqId=" + seqId + ", sequenceName=" + sequenceName + ", sequence=" + sequence + ", sequenceOwner=" + sequenceOwner + '}';
+        return this.getSeqId()+","+this.getSequenceName()+","+this.getSequence()+"\n";
     }
 
 }

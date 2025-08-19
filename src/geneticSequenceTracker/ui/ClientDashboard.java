@@ -4,21 +4,79 @@
  */
 package geneticSequenceTracker.ui;
 
+import geneticSequenceTracker.DAO.SequenceDAO;
+import geneticSequenceTracker.model.Sequence;
+import geneticSequenceTracker.model.User;
+
+import java.awt.Font;
+import java.awt.HeadlessException;
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.sql.SQLException;
+import java.util.List;
+import javax.swing.BorderFactory;
+import javax.swing.JOptionPane;
+import javax.swing.JTextField;
+import javax.swing.SwingConstants;
+import javax.swing.table.DefaultTableCellRenderer;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.table.JTableHeader;
+
 /**
  *
  * @author HP
  */
 public class ClientDashboard extends javax.swing.JFrame {
-    
-//    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ClientDashboard.class.getName());
 
+//    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ClientDashboard.class.getName());
     /**
      * Creates new form ClientDashboard
      */
-    public ClientDashboard(String name) {
+    private final User user;
+    private final SequenceDAO sequencedao;
+    private final DefaultTableModel sequencemodel = new DefaultTableModel();
+    private final String[] sequenceCols = {"SequenceID", "SequenceName", "Sequence"};
+
+    public ClientDashboard(User user, SequenceDAO sequencedao) {
+        this.user = user;
+        this.sequencedao = sequencedao;
         initComponents();
+        setUpTable();
+        centerCols();
         setLocationRelativeTo(null);
-        usernameTopBarLabel.setText(name);
+        usernameTopBarLabel.setText(user.getUsername());
+        setUpPaddingInTextField();
+        displayMySequences();
+    }
+
+    private void setUpBorderFactory(JTextField textField) {
+        textField.setBorder(BorderFactory.createCompoundBorder(
+                textField.getBorder(),
+                BorderFactory.createEmptyBorder(5, 10, 5, 5)));
+    }
+
+    private void setUpPaddingInTextField() {
+        setUpBorderFactory(searchTextField);
+//        setUpBorderFactory(sequenceIDTextField);
+        setUpBorderFactory(sequenceNameTextField);
+        setUpBorderFactory(sequenceTextField);
+
+    }
+
+    private void centerCols() {
+        DefaultTableCellRenderer centerRenderer = new DefaultTableCellRenderer();
+        centerRenderer.setHorizontalAlignment(SwingConstants.CENTER);
+        for (int i = 0; i < tablePanel.getColumnModel().getColumnCount(); i++) {
+            tablePanel.getColumnModel().getColumn(i).setCellRenderer(centerRenderer);
+        }
+        ((DefaultTableCellRenderer) tablePanel.getTableHeader().getDefaultRenderer())
+                .setHorizontalAlignment(SwingConstants.CENTER);
+
+    }
+
+    private void showMessageDialog(String message) {
+        JOptionPane.showMessageDialog(null, message);
     }
 
     /**
@@ -44,10 +102,8 @@ public class ClientDashboard extends javax.swing.JFrame {
         visualiseSequenceButton = new javax.swing.JButton();
         mySequenceButton = new javax.swing.JButton();
         logOutButton = new javax.swing.JButton();
-        sequenceIDTextField = new javax.swing.JTextField();
         sequenceNameTextField = new javax.swing.JTextField();
         sequenceTextField = new javax.swing.JTextField();
-        sequenceIdLabel = new javax.swing.JLabel();
         sequenceNameLabel = new javax.swing.JTextField();
         sequenceLabel = new javax.swing.JTextField();
 
@@ -84,23 +140,28 @@ public class ClientDashboard extends javax.swing.JFrame {
         topbarPanelLayout.setHorizontalGroup(
             topbarPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(topbarPanelLayout.createSequentialGroup()
-                .addGap(16, 16, 16)
+                .addGap(22, 22, 22)
                 .addComponent(searchLabel)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(searchTextField, javax.swing.GroupLayout.DEFAULT_SIZE, 287, Short.MAX_VALUE)
-                .addGap(495, 495, 495)
+                .addGap(18, 18, 18)
+                .addComponent(searchTextField, javax.swing.GroupLayout.PREFERRED_SIZE, 303, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(usernameTopBarLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
         topbarPanelLayout.setVerticalGroup(
             topbarPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(topbarPanelLayout.createSequentialGroup()
-                .addGap(12, 12, 12)
-                .addGroup(topbarPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(searchLabel)
-                    .addComponent(usernameTopBarLabel)
-                    .addComponent(searchTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGroup(topbarPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(topbarPanelLayout.createSequentialGroup()
+                        .addGap(14, 14, 14)
+                        .addComponent(usernameTopBarLabel))
+                    .addGroup(topbarPanelLayout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(searchLabel))
+                    .addGroup(topbarPanelLayout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(searchTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(15, Short.MAX_VALUE))
         );
 
         tableScrollPanel.setBackground(new java.awt.Color(255, 252, 232));
@@ -110,49 +171,45 @@ public class ClientDashboard extends javax.swing.JFrame {
         tableScrollPanel.setFont(new java.awt.Font("Lilita One", 0, 12)); // NOI18N
         tableScrollPanel.setMinimumSize(new java.awt.Dimension(10, 10));
 
-        tablePanel.setBackground(new java.awt.Color(255, 252, 232));
         tablePanel.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
-        tablePanel.setFont(new java.awt.Font("Lilita One", 0, 18)); // NOI18N
-        tablePanel.setForeground(new java.awt.Color(0, 0, 0));
+        tablePanel.setFont(new java.awt.Font("JetBrains Mono", 1, 12)); // NOI18N
         tablePanel.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null},
-                {null, null, null},
-                {null, null, null},
-                {null, null, null},
-                {null, null, null},
-                {null, null, null},
-                {null, null, null},
-                {null, null, null},
-                {null, null, null},
-                {null, null, null},
-                {null, null, null},
-                {null, null, null},
-                {null, null, null},
-                {null, null, null},
-                {null, null, null},
-                {null, null, null},
-                {null, null, null},
-                {null, null, null},
-                {null, null, null},
-                {null, null, null},
-                {null, null, null},
-                {null, null, null},
-                {null, null, null},
-                {null, null, null},
-                {null, null, null}
+                {null, null},
+                {null, null},
+                {null, null},
+                {null, null},
+                {null, null},
+                {null, null},
+                {null, null},
+                {null, null},
+                {null, null},
+                {null, null},
+                {null, null},
+                {null, null},
+                {null, null},
+                {null, null},
+                {null, null},
+                {null, null},
+                {null, null},
+                {null, null},
+                {null, null},
+                {null, null},
+                {null, null},
+                {null, null},
+                {null, null},
+                {null, null},
+                {null, null}
             },
             new String [] {
-                "Sequence ID", "Sequence Name", "Sequence"
+                "Sequence Name", "Sequence"
             }
         ));
         tablePanel.setGridColor(new java.awt.Color(0, 0, 0));
         tablePanel.setInheritsPopupMenu(true);
         tablePanel.setName(""); // NOI18N
-        tablePanel.setRowHeight(30);
-        tablePanel.setRowMargin(1);
-        tablePanel.setSelectionBackground(new java.awt.Color(65, 90, 119));
-        tablePanel.setSelectionForeground(new java.awt.Color(255, 252, 232));
+        tablePanel.setRowHeight(35);
+        tablePanel.setRowMargin(5);
         tablePanel.setShowGrid(true);
         tablePanel.setSurrendersFocusOnKeystroke(true);
         tableScrollPanel.setViewportView(tablePanel);
@@ -173,6 +230,11 @@ public class ClientDashboard extends javax.swing.JFrame {
         deleteSequenceButton.setForeground(new java.awt.Color(255, 252, 232));
         deleteSequenceButton.setText("Delete Sequence");
         deleteSequenceButton.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 2, true));
+        deleteSequenceButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                deleteSequenceButtonActionPerformed(evt);
+            }
+        });
 
         editSequenceButton.setBackground(new java.awt.Color(65, 90, 119));
         editSequenceButton.setFont(new java.awt.Font("Lilita One", 0, 18)); // NOI18N
@@ -230,17 +292,6 @@ public class ClientDashboard extends javax.swing.JFrame {
             }
         });
 
-        sequenceIDTextField.setBackground(new java.awt.Color(255, 252, 232));
-        sequenceIDTextField.setFont(new java.awt.Font("Lilita One", 0, 14)); // NOI18N
-        sequenceIDTextField.setForeground(new java.awt.Color(102, 102, 102));
-        sequenceIDTextField.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
-        sequenceIDTextField.setPreferredSize(new java.awt.Dimension(64, 30));
-        sequenceIDTextField.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                sequenceIDTextFieldActionPerformed(evt);
-            }
-        });
-
         sequenceNameTextField.setBackground(new java.awt.Color(255, 252, 232));
         sequenceNameTextField.setFont(new java.awt.Font("Lilita One", 0, 14)); // NOI18N
         sequenceNameTextField.setForeground(new java.awt.Color(102, 102, 102));
@@ -252,12 +303,6 @@ public class ClientDashboard extends javax.swing.JFrame {
         sequenceTextField.setForeground(new java.awt.Color(102, 102, 102));
         sequenceTextField.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
         sequenceTextField.setPreferredSize(new java.awt.Dimension(64, 30));
-
-        sequenceIdLabel.setBackground(new java.awt.Color(255, 252, 232));
-        sequenceIdLabel.setFont(new java.awt.Font("Lilita One", 0, 14)); // NOI18N
-        sequenceIdLabel.setForeground(new java.awt.Color(0, 0, 0));
-        sequenceIdLabel.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        sequenceIdLabel.setText("Sequence Id");
 
         sequenceNameLabel.setBackground(new java.awt.Color(255, 252, 232));
         sequenceNameLabel.setFont(new java.awt.Font("Lilita One", 0, 14)); // NOI18N
@@ -292,7 +337,7 @@ public class ClientDashboard extends javax.swing.JFrame {
                 .addContainerGap()
                 .addGroup(clientBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(clientBodyPanelLayout.createSequentialGroup()
-                        .addComponent(tableScrollPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(tableScrollPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 641, Short.MAX_VALUE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(clientBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(mySequenceButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -302,12 +347,10 @@ public class ClientDashboard extends javax.swing.JFrame {
                             .addGroup(clientBodyPanelLayout.createSequentialGroup()
                                 .addGroup(clientBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                                     .addComponent(sequenceNameLabel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(sequenceIdLabel)
                                     .addComponent(sequenceLabel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addGroup(clientBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(sequenceIDTextField, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                    .addComponent(sequenceNameTextField, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(sequenceNameTextField, javax.swing.GroupLayout.DEFAULT_SIZE, 237, Short.MAX_VALUE)
                                     .addComponent(sequenceTextField, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))))
                     .addGroup(clientBodyPanelLayout.createSequentialGroup()
                         .addComponent(exportCSVButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -320,14 +363,11 @@ public class ClientDashboard extends javax.swing.JFrame {
         clientBodyPanelLayout.setVerticalGroup(
             clientBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(clientBodyPanelLayout.createSequentialGroup()
-                .addComponent(topbarPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(5, 5, 5)
+                .addComponent(topbarPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(4, 4, 4)
                 .addGroup(clientBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(clientBodyPanelLayout.createSequentialGroup()
-                        .addGroup(clientBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(sequenceIDTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(sequenceIdLabel))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGap(36, 36, 36)
                         .addGroup(clientBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(sequenceNameTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(sequenceNameLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -343,7 +383,7 @@ public class ClientDashboard extends javax.swing.JFrame {
                         .addComponent(editSequenceButton, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(deleteSequenceButton, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 138, Short.MAX_VALUE))
+                        .addGap(0, 129, Short.MAX_VALUE))
                     .addComponent(tableScrollPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(clientBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -367,51 +407,206 @@ public class ClientDashboard extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private Sequence getValueFromTextField() throws NumberFormatException {
+        String sequenceName = sequenceNameTextField.getText();
+        String actualSequence = sequenceTextField.getText();
+        return new Sequence(sequenceName, actualSequence, user.getId());
+    }
+
+    private void resetForm() {
+        sequenceNameTextField.setText("");
+        sequenceTextField.setText("");
+    }
+
+    private void displayMySequences() {
+        sequencemodel.setRowCount(0);
+        try {
+            List<Sequence> sequences = sequencedao.getSequenceByUserId(user.getId());
+            for (Sequence sequence : sequences) {
+                Object[] row = {sequence.getSeqId(), sequence.getSequenceName(), sequence.getSequence()};
+                sequencemodel.addRow(row);
+            }
+        } catch (SQLException | ClassNotFoundException e) {
+            showMessageDialog(e.getMessage());
+        }
+    }
+
+    private void addNewSequences() throws NumberFormatException, HeadlessException {
+        try {
+            Sequence sequence = getValueFromTextField();
+            int rowCount = sequencedao.addSequence(sequence);
+            if (rowCount >= 1) {
+                showMessageDialog("Sequence Successfully added");
+                resetForm();
+                displayMySequences();
+            } else {
+                showMessageDialog("Something went wrong");
+            }
+        } catch (SQLException | ClassNotFoundException | NumberFormatException e) {
+            showMessageDialog(e.getMessage());
+        }
+    }
+
+    private void updateSequence() throws NumberFormatException {
+        try {
+            int selectedRow = tablePanel.getSelectedRow();
+            int id = (int) tablePanel.getValueAt(selectedRow, 0);
+            Sequence sequence = sequencedao.getSequenceById(id);
+            if (editSequenceButton.getText().equals("Edit Sequence")) {
+                editSequenceButton.setText("Update Sequence");
+                sequenceNameTextField.setText(sequence.getSequenceName());
+                sequenceTextField.setText(sequence.getSequence());
+            } else if (editSequenceButton.getText().equals("Update Sequence")) {
+                sequence.setSequenceName(sequenceNameTextField.getText());
+                sequence.setSequence(sequenceTextField.getText());
+                int rowCount = sequencedao.updateSequence(sequence);
+                if (rowCount >= 1) {
+                    showMessageDialog("Sequence at " + sequence.getSeqId() + " is updated successfully");
+                    resetForm();
+                    displayMySequences();
+                    editSequenceButton.setText("Edit Sequence");
+                } else {
+                    showMessageDialog("Something went wrong");
+                }
+            }
+        } catch (SQLException | ClassNotFoundException e) {
+            showMessageDialog(e.getMessage());
+        }
+
+    }
+
+    private void searchSequence() {
+        String query = searchTextField.getText();
+        if (query.length() == 0) {
+            displayMySequences();
+        } else {
+            sequencemodel.setRowCount(0);
+            try {
+                List<Sequence> sequences = sequencedao.search(searchTextField.getText(), user.getId());
+                for (Sequence sequence : sequences) {
+                    Object[] row = {sequence.getSeqId(), sequence.getSequenceName(), sequence.getSequence()};
+                    sequencemodel.addRow(row);
+                }
+            } catch (SQLException | ClassNotFoundException e) {
+                showMessageDialog(e.getMessage());
+            }
+        }
+//        System.out.println(query.length());
+    }
+
+    private void deleteSequence() {
+        int selectedRow = tablePanel.getSelectedRow();
+        int id = (int) tablePanel.getValueAt(selectedRow, 0);
+        try {
+            Sequence sequence = sequencedao.getSequenceById(id);
+            if (sequence != null) {
+                int rowCount = sequencedao.deleteSequence(id);
+                if (rowCount >= 1) {
+                    showMessageDialog("Sequence with id: " + sequence.getSeqId() + " removed successfully");
+                    displayMySequences();
+                }
+            }
+        } catch (SQLException | ClassNotFoundException e) {
+            showMessageDialog(e.getMessage());
+        }
+
+    }
+    private void visualiseSequence() {
+        int selectedRow = tablePanel.getSelectedRow();
+        if (selectedRow == -1) {
+            showMessageDialog("Please select sequence to visualise");
+            return;
+        }
+        int id = (int) tablePanel.getValueAt(selectedRow, 0);
+        try {
+            Sequence sequence = sequencedao.getSequenceById(id);
+            if (sequence != null) {
+                // Create a new JFrame to visualize
+                visualiseForm vs=new visualiseForm(sequence.getSequenceName(), sequence.getSequence());
+                vs.setVisible(true);
+            }
+        } catch (ClassNotFoundException | SQLException e) {
+            showMessageDialog("ERROR VISUALISING");
+        }
+    }
+
+    private void exportToCSV() {
+        try {
+            List<Sequence> sequences = sequencedao.getSequenceByUserId(user.getId());
+            String filename = "C:\\Anush\\GeneticSequenceTracker\\sequence_csv\\" + user.getUsername() + "_sequences.csv";
+            try {
+                BufferedWriter writer = new BufferedWriter(new FileWriter(filename));
+                writer.write("DATA for: " + user.getUsername() + "\n");
+                writer.write("Sequence Id,Sequence Name,Sequence\n");
+                for (Sequence sequence : sequences) {
+                    writer.append(sequence.toString());
+                }
+                writer.close();
+            } catch (IOException ex) {
+                showMessageDialog(ex.getMessage());
+            }
+            showMessageDialog("Exported to " + filename + " successfully");
+
+        } catch (SQLException | ClassNotFoundException ex) {
+            showMessageDialog(ex.getMessage());
+        }
+
+    }
     private void searchTextFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchTextFieldActionPerformed
         // TODO add your handling code here:
+        searchSequence();
     }//GEN-LAST:event_searchTextFieldActionPerformed
 
     private void addSequenceButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addSequenceButtonActionPerformed
         // TODO add your handling code here:
-        
+        addNewSequences();
     }//GEN-LAST:event_addSequenceButtonActionPerformed
 
     private void editSequenceButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_editSequenceButtonActionPerformed
         // TODO add your handling code here:
+        updateSequence();
     }//GEN-LAST:event_editSequenceButtonActionPerformed
 
     private void exportCSVButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_exportCSVButtonActionPerformed
         // TODO add your handling code here:
+        exportToCSV();
     }//GEN-LAST:event_exportCSVButtonActionPerformed
 
     private void visualiseSequenceButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_visualiseSequenceButtonActionPerformed
         // TODO add your handling code here:
-        tableScrollPanel.setVisible(false);
-        addSequenceButton.setVisible(false);
-        deleteSequenceButton.setVisible(false);
-        editSequenceButton.setVisible(false);
+        visualiseSequence();
     }//GEN-LAST:event_visualiseSequenceButtonActionPerformed
-
+    private void setUpTable() {
+        tablePanel.setModel(sequencemodel);
+        JTableHeader header = tablePanel.getTableHeader();
+        header.setFont(new Font("JetBrains Mono", Font.BOLD, 14));
+        sequencemodel.setColumnIdentifiers(sequenceCols);
+    }
     private void mySequenceButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mySequenceButtonActionPerformed
         // TODO add your handling code here:
-        
+        displayMySequences();
     }//GEN-LAST:event_mySequenceButtonActionPerformed
 
     private void logOutButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_logOutButtonActionPerformed
+
         // TODO add your handling code here:
+        LoginFrame lg = new LoginFrame();
+        dispose();
+        lg.setVisible(true);
     }//GEN-LAST:event_logOutButtonActionPerformed
 
-    private void sequenceIDTextFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sequenceIDTextFieldActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_sequenceIDTextFieldActionPerformed
-
     private void sequenceNameLabelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sequenceNameLabelActionPerformed
-        // TODO add your handling code here:
+        //remove this
     }//GEN-LAST:event_sequenceNameLabelActionPerformed
 
     private void sequenceLabelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sequenceLabelActionPerformed
-        // TODO add your handling code here:
+        // remove this too
     }//GEN-LAST:event_sequenceLabelActionPerformed
+
+    private void deleteSequenceButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deleteSequenceButtonActionPerformed
+        // TODO add your handling code here:
+        deleteSequence();
+    }//GEN-LAST:event_deleteSequenceButtonActionPerformed
 
     /**
      * @param args the command line arguments
@@ -427,8 +622,6 @@ public class ClientDashboard extends javax.swing.JFrame {
     private javax.swing.JButton mySequenceButton;
     private javax.swing.JLabel searchLabel;
     private javax.swing.JTextField searchTextField;
-    private javax.swing.JTextField sequenceIDTextField;
-    private javax.swing.JLabel sequenceIdLabel;
     private javax.swing.JTextField sequenceLabel;
     private javax.swing.JTextField sequenceNameLabel;
     private javax.swing.JTextField sequenceNameTextField;

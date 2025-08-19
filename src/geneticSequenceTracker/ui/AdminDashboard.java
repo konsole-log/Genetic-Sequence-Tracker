@@ -4,19 +4,52 @@
  */
 package geneticSequenceTracker.ui;
 
+import geneticSequenceTracker.DAO.SequenceDAO;
+import geneticSequenceTracker.DAO.UserDAO;
+import geneticSequenceTracker.DAOImpl.SequenceDAOImpl;
+import geneticSequenceTracker.DAOImpl.UserDAOImpl;
+import geneticSequenceTracker.model.Sequence;
+import geneticSequenceTracker.model.User;
+import java.awt.Font;
+import java.util.List;
+import javax.swing.table.DefaultTableModel;
+import java.sql.SQLException;
+import javax.swing.BorderFactory;
+import javax.swing.JOptionPane;
+import javax.swing.JTable;
+import javax.swing.JTextField;
+import javax.swing.SwingConstants;
+import javax.swing.table.DefaultTableCellRenderer;
+import javax.swing.table.JTableHeader;
+
 /**
  *
  * @author HP
  */
 public class AdminDashboard extends javax.swing.JFrame {
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(AdminDashboard.class.getName());
 
-    /**
-     * Creates new form adminDashboard
-     */
-    public AdminDashboard() {
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(AdminDashboard.class.getName());
+    private final DefaultTableModel usermodel = new DefaultTableModel();
+    private final DefaultTableModel sequencemodel = new DefaultTableModel();
+
+    private final String[] userCols = new String[]{"Id", "Username", "Role"};
+    private final String[] sequenceCols = new String[]{"Id", "Sequence Name", "Sequence", "Owner_Id"};
+    private final User user;
+    private final UserDAO userDao;
+    private final SequenceDAO sequenceDao;
+
+    public AdminDashboard(User user, UserDAO userDao, SequenceDAO sequenceDao) {
+        this.user = user;
+        this.userDao = userDao;
+        this.sequenceDao = sequenceDao;
         initComponents();
+        setUpUserTable();
+        setUpSequenceTable();
+        centerCols(userTable);
+        centerCols(sequenceTable);
+        findAllUser();
+        findAllSequence();
+        setUpPaddingInTextField();
     }
 
     /**
@@ -37,7 +70,6 @@ public class AdminDashboard extends javax.swing.JFrame {
         useridTextField = new javax.swing.JTextField();
         usernameTextField = new javax.swing.JTextField();
         roleTextField = new javax.swing.JTextField();
-        adduserButton = new javax.swing.JButton();
         removeUserButton = new javax.swing.JButton();
         updateroleButton = new javax.swing.JButton();
         adminSearchLabel = new javax.swing.JLabel();
@@ -48,7 +80,6 @@ public class AdminDashboard extends javax.swing.JFrame {
         sequencescrollPane = new javax.swing.JScrollPane();
         sequenceTable = new javax.swing.JTable();
         sequenceTableLabel = new javax.swing.JLabel();
-        updateUserButton = new javax.swing.JButton();
         adminSearchLabel1 = new javax.swing.JLabel();
         sequenceNameLabel = new javax.swing.JLabel();
         sequenceLabel = new javax.swing.JLabel();
@@ -122,17 +153,6 @@ public class AdminDashboard extends javax.swing.JFrame {
         roleTextField.setMinimumSize(new java.awt.Dimension(0, 0));
         roleTextField.setPreferredSize(new java.awt.Dimension(68, 30));
 
-        adduserButton.setBackground(new java.awt.Color(0, 0, 0));
-        adduserButton.setFont(new java.awt.Font("Lilita One", 0, 14)); // NOI18N
-        adduserButton.setForeground(new java.awt.Color(255, 252, 232));
-        adduserButton.setText("Add user");
-        adduserButton.setPreferredSize(new java.awt.Dimension(89, 30));
-        adduserButton.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                adduserButtonActionPerformed(evt);
-            }
-        });
-
         removeUserButton.setBackground(new java.awt.Color(0, 0, 0));
         removeUserButton.setFont(new java.awt.Font("Lilita One", 0, 14)); // NOI18N
         removeUserButton.setForeground(new java.awt.Color(255, 252, 232));
@@ -159,6 +179,7 @@ public class AdminDashboard extends javax.swing.JFrame {
         searchUserTextField.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
         searchUserTextField.setPreferredSize(new java.awt.Dimension(77, 30));
 
+        userTable.setFont(new java.awt.Font("JetBrains Mono", 1, 12)); // NOI18N
         userTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
@@ -170,6 +191,10 @@ public class AdminDashboard extends javax.swing.JFrame {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
+        userTable.setRowHeight(30);
+        userTable.setRowMargin(4);
+        userTable.setShowHorizontalLines(true);
+        userTable.setShowVerticalLines(true);
         userTableScrollPane.setViewportView(userTable);
 
         userTableLabel.setFont(new java.awt.Font("Lilita One", 0, 14)); // NOI18N
@@ -177,6 +202,7 @@ public class AdminDashboard extends javax.swing.JFrame {
         userTableLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         userTableLabel.setText("USER TABLE");
 
+        sequenceTable.setFont(new java.awt.Font("JetBrains Mono", 1, 12)); // NOI18N
         sequenceTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
@@ -188,23 +214,16 @@ public class AdminDashboard extends javax.swing.JFrame {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
+        sequenceTable.setRowHeight(30);
+        sequenceTable.setRowMargin(4);
+        sequenceTable.setShowHorizontalLines(true);
+        sequenceTable.setShowVerticalLines(true);
         sequencescrollPane.setViewportView(sequenceTable);
 
         sequenceTableLabel.setFont(new java.awt.Font("Lilita One", 0, 14)); // NOI18N
         sequenceTableLabel.setForeground(new java.awt.Color(0, 0, 0));
         sequenceTableLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         sequenceTableLabel.setText("SEQUENCE TABLE");
-
-        updateUserButton.setBackground(new java.awt.Color(0, 0, 0));
-        updateUserButton.setFont(new java.awt.Font("Lilita One", 0, 14)); // NOI18N
-        updateUserButton.setForeground(new java.awt.Color(255, 252, 232));
-        updateUserButton.setText("Update User");
-        updateUserButton.setPreferredSize(new java.awt.Dimension(109, 30));
-        updateUserButton.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                updateUserButtonActionPerformed(evt);
-            }
-        });
 
         adminSearchLabel1.setFont(new java.awt.Font("Lilita One", 0, 14)); // NOI18N
         adminSearchLabel1.setForeground(new java.awt.Color(0, 0, 0));
@@ -341,13 +360,9 @@ public class AdminDashboard extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(adminBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(adminBodyPanelLayout.createSequentialGroup()
-                                .addGroup(adminBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(updateUserButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                    .addComponent(adduserButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                .addComponent(removeUserButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addGroup(adminBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(updateroleButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                    .addComponent(removeUserButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                                .addComponent(updateroleButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                             .addComponent(roleTextField, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(usernameTextField, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(useridTextField, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -384,13 +399,9 @@ public class AdminDashboard extends javax.swing.JFrame {
                             .addComponent(roleLabel))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(adminBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(adduserButton, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(updateroleButton, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(18, 18, 18)
-                        .addGroup(adminBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(removeUserButton, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(updateUserButton, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(0, 6, Short.MAX_VALUE)))
+                            .addComponent(updateroleButton, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(removeUserButton, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(0, 54, Short.MAX_VALUE)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(adminBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(adminBodyPanelLayout.createSequentialGroup()
@@ -433,18 +444,82 @@ public class AdminDashboard extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+    private void centerCols(JTable tablename) {
+        DefaultTableCellRenderer centerRenderer = new DefaultTableCellRenderer();
+        centerRenderer.setHorizontalAlignment(SwingConstants.CENTER);
+        for (int i = 0; i < tablename.getColumnModel().getColumnCount(); i++) {
+            tablename.getColumnModel().getColumn(i).setCellRenderer(centerRenderer);
+        }
+        ((DefaultTableCellRenderer) tablename.getTableHeader().getDefaultRenderer())
+                .setHorizontalAlignment(SwingConstants.CENTER);
 
-    private void adduserButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_adduserButtonActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_adduserButtonActionPerformed
+    }
 
+    private void findAllUser() {
+        usermodel.setRowCount(0);
+        try {
+            List<User> users = userDao.getAllUsers();
+            for (User user : users) {
+                Object[] row = {user.getId(), user.getUsername(), user.getRole()};
+                usermodel.addRow(row);
+            }
+        } catch (SQLException | ClassNotFoundException ex) {
+            showMessageDialog(ex.getMessage());
+        }
+    }
+
+    private void findAllSequence() {
+        sequencemodel.setRowCount(0);
+        try {
+            List<Sequence> sequences = sequenceDao.getAllSequences();
+            for (Sequence sequence : sequences) {
+                Object[] row = {sequence.getSeqId(), sequence.getSequenceName(), sequence.getSequence(), sequence.getSequenceOwner()};
+                sequencemodel.addRow(row);
+            }
+        } catch (SQLException | ClassNotFoundException e) {
+            showMessageDialog(e.getMessage());
+        }
+
+    }
+
+    private void showMessageDialog(String message) {
+        JOptionPane.showMessageDialog(null, message);
+    }
+
+    private void setUpSequenceTable() {
+        sequenceTable.setModel(sequencemodel);
+        JTableHeader header = sequenceTable.getTableHeader();
+        header.setFont(new Font("JetBrains Mono", Font.BOLD, 14));
+        sequencemodel.setColumnIdentifiers(sequenceCols);
+    }
+
+    private void setUpUserTable() {
+        userTable.setModel(usermodel);
+        JTableHeader header = userTable.getTableHeader();
+        header.setFont(new Font("JetBrains Mono", Font.BOLD, 14));
+        usermodel.setColumnIdentifiers(userCols);
+    }
+
+    private void setUpBorderFactory(JTextField textField) {
+        textField.setBorder(BorderFactory.createCompoundBorder(
+                textField.getBorder(),
+                BorderFactory.createEmptyBorder(5, 10, 5, 5)));
+    }
+
+    private void setUpPaddingInTextField() {
+        setUpBorderFactory(searchUserTextField);
+        setUpBorderFactory(useridTextField);
+        setUpBorderFactory(usernameTextField);
+        setUpBorderFactory(roleTextField);
+        setUpBorderFactory(searchSequenceTextField);
+        setUpBorderFactory(sequenceNameTextField);
+        setUpBorderFactory(sequenceTextField);
+
+    }
     private void removeUserButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_removeUserButtonActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_removeUserButtonActionPerformed
 
-    private void updateUserButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_updateUserButtonActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_updateUserButtonActionPerformed
+    }//GEN-LAST:event_removeUserButtonActionPerformed
 
     private void addSequenceButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addSequenceButtonActionPerformed
         // TODO add your handling code here:
@@ -460,6 +535,7 @@ public class AdminDashboard extends javax.swing.JFrame {
 
     private void exportCSVButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_exportCSVButtonActionPerformed
         // TODO add your handling code here:
+        
     }//GEN-LAST:event_exportCSVButtonActionPerformed
 
     private void visualiseSequenceButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_visualiseSequenceButtonActionPerformed
@@ -468,36 +544,30 @@ public class AdminDashboard extends javax.swing.JFrame {
 //        addSequenceButton.setVisible(false);
 //        deleteSequenceButton.setVisible(false);
 //        editSequenceButton.setVisible(false);
+        int selectedRow = sequenceTable.getSelectedRow();
+        if (selectedRow == -1) {
+            showMessageDialog("Please select sequence to visualise");
+            return;
+        }
+        int id = (int) sequenceTable.getValueAt(selectedRow, 0);
+        try {
+            Sequence sequence = sequenceDao.getSequenceById(id);
+            if (sequence != null) {
+                // Create a new JFrame to visualize
+                visualiseForm vs = new visualiseForm(sequence.getSequenceName(), sequence.getSequence());
+                vs.setVisible(true);
+            }
+        } catch (ClassNotFoundException | SQLException e) {
+            showMessageDialog("ERROR VISUALISING");
+        }
     }//GEN-LAST:event_visualiseSequenceButtonActionPerformed
 
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new AdminDashboard().setVisible(true));
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton addSequenceButton;
-    private javax.swing.JButton adduserButton;
     private javax.swing.JPanel adminBodyPanel;
     private javax.swing.JLabel adminNameLabel;
     private javax.swing.JLabel adminSearchLabel;
@@ -518,7 +588,6 @@ public class AdminDashboard extends javax.swing.JFrame {
     private javax.swing.JTextField sequenceTextField;
     private javax.swing.JScrollPane sequencescrollPane;
     private javax.swing.JButton updateSequenceButton1;
-    private javax.swing.JButton updateUserButton;
     private javax.swing.JButton updateroleButton;
     private javax.swing.JLabel userIdLabel;
     private javax.swing.JTable userTable;

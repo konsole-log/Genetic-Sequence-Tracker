@@ -28,7 +28,6 @@ import javax.swing.table.JTableHeader;
  */
 public class AdminDashboard extends javax.swing.JFrame {
 
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(AdminDashboard.class.getName());
     private final DefaultTableModel usermodel = new DefaultTableModel();
     private final DefaultTableModel sequencemodel = new DefaultTableModel();
 
@@ -459,8 +458,8 @@ public class AdminDashboard extends javax.swing.JFrame {
         usermodel.setRowCount(0);
         try {
             List<User> users = userDao.getAllUsers();
-            for (User user : users) {
-                Object[] row = {user.getId(), user.getUsername(), user.getRole()};
+            for (User u : users) {
+                Object[] row = {u.getId(), u.getUsername(), u.getRole()};
                 usermodel.addRow(row);
             }
         } catch (SQLException | ClassNotFoundException ex) {

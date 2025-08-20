@@ -51,7 +51,6 @@ public class LoginFrame extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(800, 500));
-        setPreferredSize(new java.awt.Dimension(900, 600));
         setResizable(false);
         setSize(new java.awt.Dimension(800, 500));
 
@@ -84,7 +83,7 @@ public class LoginFrame extends javax.swing.JFrame {
         getContentPane().add(loginTitlePanel, java.awt.BorderLayout.PAGE_START);
 
         logininfoPanel.setBackground(new java.awt.Color(255, 252, 232));
-        logininfoPanel.setPreferredSize(new java.awt.Dimension(800, 300));
+        logininfoPanel.setPreferredSize(new java.awt.Dimension(900, 600));
 
         passwordLabel.setFont(new java.awt.Font("Lilita One", 0, 18)); // NOI18N
         passwordLabel.setForeground(new java.awt.Color(0, 0, 0));

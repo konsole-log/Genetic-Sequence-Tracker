@@ -15,6 +15,7 @@ public interface UserDAO {
     void addUser(User user) throws SQLException,ClassNotFoundException;
     User getUserByUsername(String username) throws SQLException,ClassNotFoundException;
     List<User> getAllUsers() throws SQLException,ClassNotFoundException;
-    void updateUser(User user) throws SQLException,ClassNotFoundException;
-    void deleteUser(User user) throws SQLException,ClassNotFoundException;
+    int updateUser(User user) throws SQLException,ClassNotFoundException;
+    int deleteUser(User user) throws SQLException,ClassNotFoundException;
+    List<User> search(String query) throws SQLException,ClassNotFoundException;
 }

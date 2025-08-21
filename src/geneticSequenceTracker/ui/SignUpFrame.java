@@ -4,12 +4,22 @@
  */
 package geneticSequenceTracker.ui;
 
+import geneticSequenceTracker.DAO.UserDAO;
+import geneticSequenceTracker.DAOImpl.UserDAOImpl;
+import geneticSequenceTracker.model.User;
+import java.sql.SQLException;
+import java.util.List;
+import javax.swing.BorderFactory;
+import javax.swing.JOptionPane;
+import javax.swing.JPasswordField;
+import javax.swing.JTextField;
+
 /**
  *
  * @author HP
  */
 public class SignUpFrame extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(SignUpFrame.class.getName());
 
     /**
@@ -17,6 +27,30 @@ public class SignUpFrame extends javax.swing.JFrame {
      */
     public SignUpFrame() {
         initComponents();
+        setLocationRelativeTo(null);
+        setUpPaddingInTextField();
+    }
+
+    private void setUpPaddingInTextField() {
+        setUpBorderFactory(usernameTextField);
+        setUpBorderFactory(passwordField);
+        setUpBorderFactory(confirmPasswordField);
+    }
+
+    private void setUpBorderFactory(JTextField textField) {
+        textField.setBorder(BorderFactory.createCompoundBorder(
+                textField.getBorder(),
+                BorderFactory.createEmptyBorder(5, 10, 5, 5)));
+    }
+
+    private void setUpBorderFactory(JPasswordField passwordField) {
+        passwordField.setBorder(BorderFactory.createCompoundBorder(
+                passwordField.getBorder(),
+                BorderFactory.createEmptyBorder(5, 10, 5, 5)));
+    }
+
+    private void showMessageDialog(String message) {
+        JOptionPane.showMessageDialog(null, message);
     }
 
     /**
@@ -30,9 +64,17 @@ public class SignUpFrame extends javax.swing.JFrame {
 
         jPanel1 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
+        mainBodyPanel = new javax.swing.JPanel();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
+        usernameTextField = new javax.swing.JTextField();
+        passwordField = new javax.swing.JPasswordField();
+        confirmPasswordField = new javax.swing.JPasswordField();
+        signUpButton = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(500, 600));
+        setPreferredSize(new java.awt.Dimension(500, 500));
         setResizable(false);
 
         jPanel1.setBackground(new java.awt.Color(0, 0, 0));
@@ -58,36 +100,152 @@ public class SignUpFrame extends javax.swing.JFrame {
 
         getContentPane().add(jPanel1, java.awt.BorderLayout.PAGE_START);
 
+        mainBodyPanel.setBackground(new java.awt.Color(255, 252, 232));
+        mainBodyPanel.setForeground(new java.awt.Color(0, 0, 0));
+
+        jLabel2.setFont(new java.awt.Font("Lilita One", 0, 18)); // NOI18N
+        jLabel2.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
+        jLabel2.setText("Username");
+
+        jLabel3.setFont(new java.awt.Font("Lilita One", 0, 18)); // NOI18N
+        jLabel3.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel3.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
+        jLabel3.setText("Password");
+
+        jLabel4.setFont(new java.awt.Font("Lilita One", 0, 18)); // NOI18N
+        jLabel4.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel4.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
+        jLabel4.setText("Confirm Password");
+
+        usernameTextField.setBackground(new java.awt.Color(255, 252, 232));
+        usernameTextField.setFont(new java.awt.Font("Lilita One", 0, 14)); // NOI18N
+        usernameTextField.setForeground(new java.awt.Color(102, 102, 102));
+        usernameTextField.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 2, true));
+
+        passwordField.setBackground(new java.awt.Color(255, 252, 232));
+        passwordField.setFont(new java.awt.Font("Lilita One", 0, 14)); // NOI18N
+        passwordField.setForeground(new java.awt.Color(102, 102, 102));
+        passwordField.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 2, true));
+
+        confirmPasswordField.setBackground(new java.awt.Color(255, 252, 232));
+        confirmPasswordField.setFont(new java.awt.Font("Lilita One", 0, 14)); // NOI18N
+        confirmPasswordField.setForeground(new java.awt.Color(102, 102, 102));
+        confirmPasswordField.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 2, true));
+
+        signUpButton.setBackground(new java.awt.Color(36, 33, 36));
+        signUpButton.setFont(new java.awt.Font("Lilita One", 0, 18)); // NOI18N
+        signUpButton.setForeground(new java.awt.Color(255, 252, 232));
+        signUpButton.setText("Sign Up");
+        signUpButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                signUpButtonActionPerformed(evt);
+            }
+        });
+
+        javax.swing.GroupLayout mainBodyPanelLayout = new javax.swing.GroupLayout(mainBodyPanel);
+        mainBodyPanel.setLayout(mainBodyPanelLayout);
+        mainBodyPanelLayout.setHorizontalGroup(
+            mainBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(mainBodyPanelLayout.createSequentialGroup()
+                .addGap(43, 43, 43)
+                .addGroup(mainBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 144, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 144, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel4))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(mainBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(usernameTextField, javax.swing.GroupLayout.PREFERRED_SIZE, 237, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(passwordField, javax.swing.GroupLayout.PREFERRED_SIZE, 237, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(confirmPasswordField, javax.swing.GroupLayout.PREFERRED_SIZE, 237, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(64, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, mainBodyPanelLayout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(signUpButton, javax.swing.GroupLayout.PREFERRED_SIZE, 154, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(167, 167, 167))
+        );
+        mainBodyPanelLayout.setVerticalGroup(
+            mainBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(mainBodyPanelLayout.createSequentialGroup()
+                .addGap(32, 32, 32)
+                .addGroup(mainBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(usernameTextField, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(mainBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(passwordField, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(mainBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(confirmPasswordField, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(36, 36, 36)
+                .addComponent(signUpButton, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(66, Short.MAX_VALUE))
+        );
+
+        getContentPane().add(mainBodyPanel, java.awt.BorderLayout.CENTER);
+
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    
+
+    private void signUpButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_signUpButtonActionPerformed
+        try {
+            String uname = usernameTextField.getText().trim();
+            char[] pass = passwordField.getPassword();
+            char[] cpass = confirmPasswordField.getPassword();
+            if (uname.isEmpty() || pass.length == 0 || cpass.length == 0) {
+                showMessageDialog("Please fill in all fields");
+                return;
+            }
+            if (!new String(pass).equals(new String(cpass))) {
+                showMessageDialog("Passwords do not match!");
+                return;
+            }
+            UserDAO userdao = new UserDAOImpl();
+            List<User> users = userdao.getAllUsers();
+            for (User u : users) {
+                if (uname.equalsIgnoreCase(u.getUsername())) {
+                    showMessageDialog("Username already exists. Please choose another.");
+                    return;
+                }
+            }
+            User newuser = new User();
+            newuser.setUsername(uname);
+            newuser.setPassword(new String(pass)); // ⚠️ You should hash this later!
+            newuser.setRole("client");
+
+            userdao.addUser(newuser);
+
+            showMessageDialog("Account created successfully!");
+
+            dispose();
+            LoginFrame lg = new LoginFrame();
+            lg.setVisible(true);
+
+        } catch (ClassNotFoundException | SQLException e) {
+            e.printStackTrace(); // for debugging
+            showMessageDialog("Error: " + e.getMessage());
+        }
+
+    }//GEN-LAST:event_signUpButtonActionPerformed
 
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new SignUpFrame().setVisible(true));
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JPasswordField confirmPasswordField;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
     private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel mainBodyPanel;
+    private javax.swing.JPasswordField passwordField;
+    private javax.swing.JButton signUpButton;
+    private javax.swing.JTextField usernameTextField;
     // End of variables declaration//GEN-END:variables
 }

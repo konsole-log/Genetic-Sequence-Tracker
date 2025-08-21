@@ -62,5 +62,7 @@ public class Sequence {
     public String toString() {
         return this.getSeqId()+","+this.getSequenceName()+","+this.getSequence()+"\n";
     }
-
+    public String overallInfo(){
+        return this.getSeqId()+","+this.getSequenceName()+","+this.getSequence()+this.getSequenceOwner()+"\n";
+    }
 }

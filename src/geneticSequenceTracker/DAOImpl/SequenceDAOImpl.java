@@ -124,5 +124,25 @@ public class SequenceDAOImpl implements SequenceDAO {
         }
         return sequences;
     }
+    @Override
+        public List<Sequence> search(String query) throws SQLException, ClassNotFoundException {
+        List<Sequence> sequences = new ArrayList<>();
+        String sql = "SELECT * FROM sequences WHERE (name LIKE ? OR sequence LIKE ?)";
+
+        PreparedStatement preparedStatement = getConnection().prepareStatement(sql);
+        preparedStatement.setString(1, "%" + query + "%");
+        preparedStatement.setString(2, "%" + query + "%");
+
+        ResultSet resultSet = preparedStatement.executeQuery();
+        while (resultSet.next()) {
+            Sequence sequence = new Sequence();
+            sequence.setSeqId(resultSet.getInt("id"));
+            sequence.setSequenceName(resultSet.getString("name"));
+            sequence.setSequence(resultSet.getString("sequence"));
+            sequence.setSequenceOwner(resultSet.getInt("owner_id"));
+            sequences.add(sequence);
+        }
+        return sequences;
+    }
 
 }

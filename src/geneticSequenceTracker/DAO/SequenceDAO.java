@@ -19,4 +19,5 @@ public interface SequenceDAO {
     List<Sequence> getAllSequences() throws SQLException,ClassNotFoundException;
     List<Sequence> getSequenceByUserId(int userId) throws SQLException,ClassNotFoundException;
     List<Sequence> search(String query,int ownerid) throws SQLException,ClassNotFoundException;
+    List<Sequence> search(String query) throws SQLException, ClassNotFoundException;
 }

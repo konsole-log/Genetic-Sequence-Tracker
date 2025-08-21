@@ -310,11 +310,6 @@ public class ClientDashboard extends javax.swing.JFrame {
         sequenceNameLabel.setHorizontalAlignment(javax.swing.JTextField.LEFT);
         sequenceNameLabel.setText("Sequence Name");
         sequenceNameLabel.setBorder(null);
-        sequenceNameLabel.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                sequenceNameLabelActionPerformed(evt);
-            }
-        });
 
         sequenceLabel.setBackground(new java.awt.Color(255, 252, 232));
         sequenceLabel.setFont(new java.awt.Font("Lilita One", 0, 14)); // NOI18N
@@ -322,11 +317,6 @@ public class ClientDashboard extends javax.swing.JFrame {
         sequenceLabel.setHorizontalAlignment(javax.swing.JTextField.LEFT);
         sequenceLabel.setText("Sequence");
         sequenceLabel.setBorder(null);
-        sequenceLabel.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                sequenceLabelActionPerformed(evt);
-            }
-        });
 
         javax.swing.GroupLayout clientBodyPanelLayout = new javax.swing.GroupLayout(clientBodyPanel);
         clientBodyPanel.setLayout(clientBodyPanelLayout);
@@ -432,8 +422,9 @@ public class ClientDashboard extends javax.swing.JFrame {
     }
 
     private void addNewSequences() throws NumberFormatException, HeadlessException {
+        Sequence sequence = getValueFromTextField();
+
         try {
-            Sequence sequence = getValueFromTextField();
             int rowCount = sequencedao.addSequence(sequence);
             if (rowCount >= 1) {
                 showMessageDialog("Sequence Successfully added");
@@ -443,7 +434,8 @@ public class ClientDashboard extends javax.swing.JFrame {
                 showMessageDialog("Something went wrong");
             }
         } catch (SQLException | ClassNotFoundException | NumberFormatException e) {
-            showMessageDialog(e.getMessage());
+            e.printStackTrace();
+            showMessageDialog("Sequence with name: " + sequence.getSequenceName() + "already exists");
         }
     }
 
@@ -511,6 +503,7 @@ public class ClientDashboard extends javax.swing.JFrame {
         }
 
     }
+
     private void visualiseSequence() {
         int selectedRow = tablePanel.getSelectedRow();
         if (selectedRow == -1) {
@@ -522,7 +515,7 @@ public class ClientDashboard extends javax.swing.JFrame {
             Sequence sequence = sequencedao.getSequenceById(id);
             if (sequence != null) {
                 // Create a new JFrame to visualize
-                visualiseForm vs=new visualiseForm(sequence.getSequenceName(), sequence.getSequence());
+                visualiseForm vs = new visualiseForm(sequence.getSequenceName(), sequence.getSequence());
                 vs.setVisible(true);
             }
         } catch (ClassNotFoundException | SQLException e) {
@@ -589,19 +582,12 @@ public class ClientDashboard extends javax.swing.JFrame {
 
     private void logOutButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_logOutButtonActionPerformed
 
-        // TODO add your handling code here:
         LoginFrame lg = new LoginFrame();
+        showMessageDialog("BYE BYE!! " + user.getUsername());
         dispose();
         lg.setVisible(true);
     }//GEN-LAST:event_logOutButtonActionPerformed
 
-    private void sequenceNameLabelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sequenceNameLabelActionPerformed
-        //remove this
-    }//GEN-LAST:event_sequenceNameLabelActionPerformed
-
-    private void sequenceLabelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sequenceLabelActionPerformed
-        // remove this too
-    }//GEN-LAST:event_sequenceLabelActionPerformed
 
     private void deleteSequenceButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deleteSequenceButtonActionPerformed
         // TODO add your handling code here:

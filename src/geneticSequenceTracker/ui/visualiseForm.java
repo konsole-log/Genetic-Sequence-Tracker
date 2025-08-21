@@ -11,21 +11,19 @@ package geneticSequenceTracker.ui;
 import java.awt.BorderLayout;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
-import javax.swing.JOptionPane;
 import java.awt.Graphics;
 import java.awt.Color;
+import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
+import javax.swing.BoxLayout;
+import javax.swing.JScrollPane;
 
 public class visualiseForm extends javax.swing.JFrame {
 
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(visualiseForm.class.getName());
     private final String seq;
 
-    /**
-     * Creates new form visualiseForm
-     */
     public visualiseForm(String seqName, String seq) {
         this.seq = seq;
         initComponents();
@@ -35,87 +33,171 @@ public class visualiseForm extends javax.swing.JFrame {
     }
 
     private void visualise() {
-        visualisePanel.removeAll(); // Clear old content
+        visualisePanel.removeAll();
         visualisePanel.repaint();
 
-        JPanel drawPanel;
-        drawPanel = new JPanel() {
+        JPanel backgroundPanel = new JPanel();
+        backgroundPanel.setLayout(new BoxLayout(backgroundPanel, BoxLayout.Y_AXIS));
+
+        // ===== Sequence Drawing Panel =====
+        JPanel drawPanel = new JPanel() {
             @Override
             protected void paintComponent(Graphics g) {
                 super.paintComponent(g);
                 Graphics2D g2 = (Graphics2D) g;
                 g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-                g.setFont(new Font("JetBrains Mono", Font.BOLD, 20));
+                g.setFont(new Font("JetBrains Mono", Font.BOLD, 18)); // fixed font size
 
-                int size = 30;     // shape size
-                int spacing = 35;  // distance between shapes
-                int charsPerRow = Math.max(1, (getWidth() - 100) / spacing); // how many fit in a row
+                String sequence = seq.toUpperCase().trim();
+                int size = Math.max(20, getWidth() / 40); // responsive box size
+                int spacing = size + 5;
+                int charsPerRow = Math.max(1, (getWidth() - 100) / spacing);
 
-                int x=0, y;
-                y = 70;  // fixed starting Y
+                int x = 0, y = size + 20;
                 int count = 0;
 
-                for (char c : seq.toUpperCase().trim().toCharArray()) {
+                for (char c : sequence.toCharArray()) {
                     if (count % charsPerRow == 0) {
-                        // new row → compute width of this row
-                        int rowLength = Math.min(charsPerRow, seq.length() - count);
+                        int rowLength = Math.min(charsPerRow, sequence.length() - count);
                         int rowWidth = rowLength * spacing;
-                        x = (getWidth() - rowWidth) / 2; // horizontally centered
+                        x = (getWidth() - rowWidth) / 2;
                         if (count != 0) {
-                            y += 70; // next row down
+                            y += size + 40; // next row
                         }
                     }
 
-                    // Draw based on character
                     switch (c) {
-                        case 'A' -> {
-                            g2.setColor(Color.RED);
-                            g2.fillRect(x, y, size, size);
-                            g2.setColor(Color.BLACK);
-                            g2.drawString("A", x + 10, y + size + 20);
-                        }
-                        case 'T' -> {
-                            g2.setColor(Color.BLUE);
-                            g2.fillRect(x, y, size, size);
-                            g2.setColor(Color.BLACK);
-                            g2.drawString("T", x + 10, y + size + 20);
-                        }
-                        case 'G' -> {
-                            g2.setColor(Color.GREEN);
-                            g2.fillRect(x, y, size, size);
-                            g2.setColor(Color.BLACK);
-                            g2.drawString("G", x + 10, y + size + 20);
-                        }
-                        case 'C' -> {
-                            g2.setColor(Color.ORANGE);
-                            g2.fillRect(x, y, size, size);
-                            g2.setColor(Color.BLACK);
-                            g2.drawString("C", x + 10, y + size + 20);
-                        }
-                        default -> {
+                        case 'A' ->
+                            g2.setColor(new Color(255, 99, 132));
+                        case 'T' ->
+                            g2.setColor(new Color(54, 162, 235));
+                        case 'G' ->
+                            g2.setColor(new Color(75, 192, 192));
+                        case 'C' ->
+                            g2.setColor(new Color(153, 102, 255));
+                        default ->
                             g2.setColor(Color.GRAY);
-                            g2.fillRect(x, y, size, size);
-                            g2.setColor(Color.BLACK);
-                            g2.drawString("?", x + 10, y + size + 20);
-                        }
                     }
+                    g2.fillRect(x + 1, y + 1, size - 1, size - 1);
+
+                    g2.setColor(Color.WHITE);
+                    g2.drawString(String.valueOf(c), x + size / 3, y + size + 18);
 
                     x += spacing;
                     count++;
                 }
             }
-
         };
 
-        drawPanel.setSize(visualisePanel.getSize());
-        drawPanel.setPreferredSize(visualisePanel.getSize());
+        // ===== Pie Chart Panel =====
+        JPanel piePanel = new JPanel() {
+            @Override
+            protected void paintComponent(Graphics g) {
+                super.paintComponent(g);
+                Graphics2D g2 = (Graphics2D) g;
+                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+
+                String sequence = seq.toUpperCase().trim();
+                int countA = 0, countT = 0, countG = 0, countC = 0, countOther = 0;
+
+                for (char c : sequence.toCharArray()) {
+                    switch (c) {
+                        case 'A' ->
+                            countA++;
+                        case 'T' ->
+                            countT++;
+                        case 'G' ->
+                            countG++;
+                        case 'C' ->
+                            countC++;
+                        default ->
+                            countOther++;
+                    }
+                }
+
+                int total = sequence.length();
+                if (total == 0) {
+                    return;
+                }
+
+                double percA = countA * 360.0 / total;
+                double percC = countC * 360.0 / total;
+                double percT = countT * 360.0 / total;
+                double percG = countG * 360.0 / total;
+
+                int pieSize = Math.min(getWidth(), getHeight()) / 2;
+                int pieX = (getWidth() - pieSize) / 2;
+                int pieY = 60;
+
+                // Draw title
+                g2.setFont(new Font("JetBrains Mono", Font.BOLD, 18));
+                g2.setColor(Color.WHITE);
+                String title = "Composition of Nucleotides";
+                int titleWidth = g2.getFontMetrics().stringWidth(title);
+                g2.drawString(title, (getWidth() - titleWidth) / 2, 30);
+
+                int startAngle = 0;
+
+                // Pie slices
+                g2.setColor(new Color(255, 99, 132));
+                g2.fillArc(pieX, pieY, pieSize, pieSize, startAngle, (int) percA);
+                startAngle += percA;
+
+                g2.setColor(new Color(153, 102, 255));
+                g2.fillArc(pieX, pieY, pieSize, pieSize, startAngle, (int) percC);
+                startAngle += percC;
+
+                g2.setColor(new Color(54, 162, 235));
+                g2.fillArc(pieX, pieY, pieSize, pieSize, startAngle, (int) percT);
+                startAngle += percT;
+
+                g2.setColor(new Color(75, 192, 192));
+                g2.fillArc(pieX, pieY, pieSize, pieSize, startAngle, (int) percG);
+
+                g2.setColor(Color.WHITE);
+                g2.drawOval(pieX, pieY, pieSize, pieSize);
+
+                // Draw legends
+                g2.setFont(new Font("JetBrains Mono", Font.BOLD, 16));
+                int legendX = pieX + pieSize + 40;
+                int legendY = pieY + 70;
+                int legendStep = 30;
+
+                g2.setColor(new Color(255, 99, 132));
+                g2.fillRect(legendX, legendY, 20, 20);
+                g2.setColor(Color.WHITE);
+                g2.drawString("Adenine(A): " + String.format("%.2f", countA * 100.0 / total) + "%", legendX + 30, legendY + 16);
+
+                g2.setColor(new Color(153, 102, 255));
+                g2.fillRect(legendX, legendY + legendStep, 20, 20);
+                g2.setColor(Color.WHITE);
+                g2.drawString("Cystine(C): " + String.format("%.2f", countC * 100.0 / total) + "%", legendX + 30, legendY + legendStep + 16);
+
+                g2.setColor(new Color(54, 162, 235));
+                g2.fillRect(legendX, legendY + 2 * legendStep, 20, 20);
+                g2.setColor(Color.WHITE);
+                g2.drawString("Thymine(T): " + String.format("%.2f", countT * 100.0 / total) + "%", legendX + 30, legendY + 2 * legendStep + 16);
+
+                g2.setColor(new Color(75, 192, 192));
+                g2.fillRect(legendX, legendY + 3 * legendStep, 20, 20);
+                g2.setColor(Color.WHITE);
+                g2.drawString("Guanine(G): " + String.format("%.2f", countG * 100.0 / total) + "%", legendX + 30, legendY + 3 * legendStep + 16);
+            }
+        };
+        piePanel.setPreferredSize(new Dimension(visualisePanel.getWidth(), 350));
+
+        drawPanel.setBackground(new Color(36, 33, 36));
+        piePanel.setBackground(new Color(36, 33, 36));
+
+        backgroundPanel.add(drawPanel);
+        backgroundPanel.add(piePanel);
 
         visualisePanel.setLayout(new BorderLayout());
-        visualisePanel.add(drawPanel, BorderLayout.CENTER);
+        visualisePanel.add(new JScrollPane(backgroundPanel), BorderLayout.CENTER);
+
         visualisePanel.revalidate();
         visualisePanel.repaint();
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-
     }
 
     /**
@@ -132,6 +214,7 @@ public class visualiseForm extends javax.swing.JFrame {
         visualisePanel = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setPreferredSize(new java.awt.Dimension(900, 800));
 
         mainPanel.setBackground(new java.awt.Color(255, 255, 255));
 
@@ -151,14 +234,14 @@ public class visualiseForm extends javax.swing.JFrame {
         );
         visualisePanelLayout.setVerticalGroup(
             visualisePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 307, Short.MAX_VALUE)
+            .addGap(0, 878, Short.MAX_VALUE)
         );
 
         javax.swing.GroupLayout mainPanelLayout = new javax.swing.GroupLayout(mainPanel);
         mainPanel.setLayout(mainPanelLayout);
         mainPanelLayout.setHorizontalGroup(
             mainPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(sequenceNameLabel, javax.swing.GroupLayout.DEFAULT_SIZE, 571, Short.MAX_VALUE)
+            .addComponent(sequenceNameLabel, javax.swing.GroupLayout.DEFAULT_SIZE, 1212, Short.MAX_VALUE)
             .addComponent(visualisePanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         mainPanelLayout.setVerticalGroup(
@@ -186,27 +269,6 @@ public class visualiseForm extends javax.swing.JFrame {
     /**
      * @param args the command line arguments
      */
-//    public static void main(String args[]) {
-//        /* Set the Nimbus look and feel */
-//        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-//        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-//         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-//         */
-//        try {
-//            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-//                if ("Nimbus".equals(info.getName())) {
-//                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-//                    break;
-//                }
-//            }
-//        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-//            logger.log(java.util.logging.Level.SEVERE, null, ex);
-//        }
-//        //</editor-fold>
-//
-//        /* Create and display the form */
-//        java.awt.EventQueue.invokeLater(() -> new visualiseForm("hello","ajdjafj").setVisible(true));
-//    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel mainPanel;

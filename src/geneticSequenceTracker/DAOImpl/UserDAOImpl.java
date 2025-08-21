@@ -64,21 +64,37 @@ public class UserDAOImpl implements UserDAO {
     }
 
     @Override
-    public void updateUser(User user) throws SQLException, ClassNotFoundException {
-        String query = "update users set username=?,role=? where id=?";
+    public int updateUser(User user) throws SQLException, ClassNotFoundException {
+        String query = "update users set role=? where id=?";
         PreparedStatement prepareStatement = getConnection().prepareStatement(query);
-        prepareStatement.setString(1, user.getUsername());
-        prepareStatement.setString(2, user.getRole());
-        prepareStatement.setInt(3, user.getId());
-        prepareStatement.executeUpdate();
+        prepareStatement.setString(1, user.getRole());
+        prepareStatement.setInt(2, user.getId());
+        return prepareStatement.executeUpdate();
     }
 
     @Override
-    public void deleteUser(User user) throws SQLException, ClassNotFoundException {
+    public int deleteUser(User user) throws SQLException, ClassNotFoundException {
         String query = "delete from users where id=?";
         PreparedStatement prepareStatement = getConnection().prepareCall(query);
         prepareStatement.setInt(1, user.getId());
-        prepareStatement.execute();
+        return prepareStatement.executeUpdate();
+    }
+    @Override
+    public List<User> search(String query) throws SQLException,ClassNotFoundException{
+        List<User> users = new ArrayList<>();
+        String sql="select * from users where username like ?";
+        PreparedStatement preparedStatement=getConnection().prepareStatement(sql);
+        preparedStatement.setString(1,"%"+query+"%");
+        ResultSet resultSet=preparedStatement.executeQuery();
+        while(resultSet.next()){
+            User user=new User();
+            user.setId(resultSet.getInt("id"));
+            user.setUsername(resultSet.getString("username"));
+            user.setPassword(resultSet.getString("password"));
+            user.setRole(resultSet.getString("role"));
+            users.add(user);
+        }
+        return users;
     }
 
 }

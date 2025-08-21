@@ -62,7 +62,8 @@ public class User {
 
     @Override
     public String toString() {
-        return "User{" + "id=" + id + ", username=" + username + ", password=" + password + ", role=" + role + '}';
+        return this.getId()+","+this.getUsername()+","+this.getRole()+"\n";
+
     }
     public boolean isAdmin() {
         return role.equals("admin");

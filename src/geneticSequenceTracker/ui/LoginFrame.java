@@ -12,6 +12,7 @@ import geneticSequenceTracker.model.User;
 import java.sql.SQLException;
 import javax.swing.BorderFactory;
 import javax.swing.JOptionPane;
+import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 
 /**
@@ -21,8 +22,7 @@ import javax.swing.JTextField;
 public class LoginFrame extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(LoginFrame.class.getName());
-
-    UserDAO userdao = new UserDAOImpl();
+    private int loginAttempts = 0;
 
     public LoginFrame() {
         initComponents();
@@ -46,11 +46,12 @@ public class LoginFrame extends javax.swing.JFrame {
         usernameLabel = new javax.swing.JLabel();
         usernameTextField = new javax.swing.JTextField();
         loginButton = new javax.swing.JButton();
-        passwordTextField = new javax.swing.JTextField();
         signUpLabelButton = new javax.swing.JButton();
+        passwordField = new javax.swing.JPasswordField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(800, 500));
+        setPreferredSize(new java.awt.Dimension(900, 600));
         setResizable(false);
         setSize(new java.awt.Dimension(800, 500));
 
@@ -97,11 +98,6 @@ public class LoginFrame extends javax.swing.JFrame {
         usernameTextField.setFont(new java.awt.Font("Lilita One", 0, 18)); // NOI18N
         usernameTextField.setForeground(new java.awt.Color(102, 102, 102));
         usernameTextField.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 2, true));
-        usernameTextField.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                usernameTextFieldActionPerformed(evt);
-            }
-        });
 
         loginButton.setBackground(new java.awt.Color(0, 0, 0));
         loginButton.setFont(new java.awt.Font("Lilita One", 1, 18)); // NOI18N
@@ -109,24 +105,9 @@ public class LoginFrame extends javax.swing.JFrame {
         loginButton.setText("Login");
         loginButton.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 2, true));
         loginButton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        loginButton.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseReleased(java.awt.event.MouseEvent evt) {
-                loginButtonMouseReleased(evt);
-            }
-        });
         loginButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 loginButtonActionPerformed(evt);
-            }
-        });
-
-        passwordTextField.setBackground(new java.awt.Color(255, 252, 232));
-        passwordTextField.setFont(new java.awt.Font("Lilita One", 0, 18)); // NOI18N
-        passwordTextField.setForeground(new java.awt.Color(102, 102, 102));
-        passwordTextField.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 2, true));
-        passwordTextField.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                passwordTextFieldActionPerformed(evt);
             }
         });
 
@@ -136,16 +117,16 @@ public class LoginFrame extends javax.swing.JFrame {
         signUpLabelButton.setText("don't have account? Signup");
         signUpLabelButton.setBorder(null);
         signUpLabelButton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        signUpLabelButton.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseReleased(java.awt.event.MouseEvent evt) {
-                signUpLabelButtonMouseReleased(evt);
-            }
-        });
         signUpLabelButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 signUpLabelButtonActionPerformed(evt);
             }
         });
+
+        passwordField.setBackground(new java.awt.Color(255, 252, 232));
+        passwordField.setFont(new java.awt.Font("Lilita One", 0, 24)); // NOI18N
+        passwordField.setForeground(new java.awt.Color(102, 102, 102));
+        passwordField.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 2, true));
 
         javax.swing.GroupLayout logininfoPanelLayout = new javax.swing.GroupLayout(logininfoPanel);
         logininfoPanel.setLayout(logininfoPanelLayout);
@@ -154,7 +135,7 @@ public class LoginFrame extends javax.swing.JFrame {
             .addGroup(logininfoPanelLayout.createSequentialGroup()
                 .addGap(183, 183, 183)
                 .addGroup(logininfoPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(signUpLabelButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(signUpLabelButton, javax.swing.GroupLayout.DEFAULT_SIZE, 548, Short.MAX_VALUE)
                     .addGroup(logininfoPanelLayout.createSequentialGroup()
                         .addComponent(usernameLabel)
                         .addGap(18, 18, 18)
@@ -162,7 +143,7 @@ public class LoginFrame extends javax.swing.JFrame {
                     .addGroup(logininfoPanelLayout.createSequentialGroup()
                         .addComponent(passwordLabel)
                         .addGap(18, 18, 18)
-                        .addComponent(passwordTextField, javax.swing.GroupLayout.DEFAULT_SIZE, 453, Short.MAX_VALUE)))
+                        .addComponent(passwordField)))
                 .addGap(169, 169, 169))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, logininfoPanelLayout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -179,7 +160,7 @@ public class LoginFrame extends javax.swing.JFrame {
                 .addGap(32, 32, 32)
                 .addGroup(logininfoPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(passwordLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(passwordTextField, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(passwordField, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 56, Short.MAX_VALUE)
                 .addComponent(loginButton, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
@@ -192,61 +173,69 @@ public class LoginFrame extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void usernameTextFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_usernameTextFieldActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_usernameTextFieldActionPerformed
 
-    private void setUpPaddingInTextField(){
+    private void setUpPaddingInTextField() {
         setUpBorderFactory(usernameTextField);
-        setUpBorderFactory(passwordTextField);
+        setUpBorderFactory(passwordField);
     }
+
     private void setUpBorderFactory(JTextField textField) {
         textField.setBorder(BorderFactory.createCompoundBorder(
                 textField.getBorder(),
                 BorderFactory.createEmptyBorder(5, 10, 5, 5)));
     }
+
+    private void setUpBorderFactory(JPasswordField passwordField) {
+        passwordField.setBorder(BorderFactory.createCompoundBorder(
+                passwordField.getBorder(),
+                BorderFactory.createEmptyBorder(5, 10, 5, 5)));
+    }
     private void loginButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_loginButtonActionPerformed
         try {
-            // TODO add your handling code here:
-            String username = usernameTextField.getText();
-            String password = passwordTextField.getText();
+            String username = usernameTextField.getText().trim();
+            char[] password = passwordField.getPassword();
+
+            // Validate input
+            if (username.isEmpty() || password.length == 0) {
+                JOptionPane.showMessageDialog(this, "Username and password are required!");
+                return;
+            }
+
             UserDAO userdao = new UserDAOImpl();
             User user = userdao.getUserByUsername(username);
             SequenceDAO sequencedao = new SequenceDAOImpl();
-            if (user != null && password.equals(user.getPassword())) {
+
+            if (user != null && new String(password).equals(user.getPassword())) {
                 dispose();
                 if (user.isAdmin()) {
-                    AdminDashboard adm = new AdminDashboard(user,userdao,sequencedao);
-                    adm.setVisible(true);
+                    new AdminDashboard(user, userdao, sequencedao).setVisible(true);
+                    JOptionPane.showMessageDialog(this, "Welcome Admin " + user.getUsername());
                 } else {
-                    ClientDashboard cdm = new ClientDashboard(user,sequencedao);
-                    cdm.setVisible(true);
+                    new ClientDashboard(user, sequencedao).setVisible(true);
+                    JOptionPane.showMessageDialog(this, "Welcome " + user.getUsername());
                 }
             } else {
-                JOptionPane.showMessageDialog(this, "Invalid login!");
+                loginAttempts++;
+                if (loginAttempts >= 3) {
+                    JOptionPane.showMessageDialog(this, "Too many failed attempts. Exiting...");
+                    System.exit(0);
+                } else {
+                    JOptionPane.showMessageDialog(this, "Invalid login! Attempts left: " + (3 - loginAttempts));
+                }
             }
         } catch (SQLException | ClassNotFoundException ex) {
-            //            System.getLogger(LoginFrame.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
-            JOptionPane.showMessageDialog(this, ex.getMessage());
+            JOptionPane.showMessageDialog(this, "Database error: " + ex.getMessage());
         }
     }//GEN-LAST:event_loginButtonActionPerformed
 
-    private void passwordTextFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_passwordTextFieldActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_passwordTextFieldActionPerformed
-
-    private void loginButtonMouseReleased(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_loginButtonMouseReleased
-        // TODO add your handling code here:
-    }//GEN-LAST:event_loginButtonMouseReleased
-
-    private void signUpLabelButtonMouseReleased(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_signUpLabelButtonMouseReleased
-        // TODO add your handling code here:
-
-    }//GEN-LAST:event_signUpLabelButtonMouseReleased
-
     private void signUpLabelButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_signUpLabelButtonActionPerformed
         // TODO add your handling code here:
+        SignUpFrame sg=new SignUpFrame();
+        dispose();
+        sg.setVisible(true);
     }//GEN-LAST:event_signUpLabelButtonActionPerformed
+
+                                            
 
     /**
      * @param args the command line arguments
@@ -257,8 +246,8 @@ public class LoginFrame extends javax.swing.JFrame {
     private javax.swing.JPanel loginTitlePanel;
     private javax.swing.JPanel logininfoPanel;
     private javax.swing.JLabel logintitleLabel;
+    private javax.swing.JPasswordField passwordField;
     private javax.swing.JLabel passwordLabel;
-    private javax.swing.JTextField passwordTextField;
     private javax.swing.JButton signUpLabelButton;
     private javax.swing.JLabel usernameLabel;
     private javax.swing.JTextField usernameTextField;

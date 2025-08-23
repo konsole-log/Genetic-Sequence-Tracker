@@ -7,6 +7,8 @@ package geneticSequenceTracker.ui;
 import geneticSequenceTracker.DAO.SequenceDAO;
 import geneticSequenceTracker.model.Sequence;
 import geneticSequenceTracker.model.User;
+import static geneticSequenceTracker.ui.CustomTopBar.initTopBar;
+import static geneticSequenceTracker.ui.CustomTopBar.makePanelDraggable;
 
 import java.awt.Font;
 import java.awt.HeadlessException;
@@ -16,6 +18,7 @@ import java.io.IOException;
 import java.sql.SQLException;
 import java.util.List;
 import javax.swing.BorderFactory;
+import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
@@ -41,7 +44,12 @@ public class ClientDashboard extends javax.swing.JFrame {
     public ClientDashboard(User user, SequenceDAO sequencedao) {
         this.user = user;
         this.sequencedao = sequencedao;
+        setUndecorated(true);
         initComponents();
+        initTopBar(closeBtn, minBtn, maxBtn, topBar);
+        CustomTopBar.makeResizable(this);
+
+        makePanelDraggable(topBar, this);
         setUpTable();
         centerCols();
         setLocationRelativeTo(null);
@@ -90,6 +98,10 @@ public class ClientDashboard extends javax.swing.JFrame {
 
         clientBodyPanel = new javax.swing.JPanel();
         topbarPanel = new javax.swing.JPanel();
+        topBar = new javax.swing.JPanel();
+        closeBtn = new RoundButton(16);
+        maxBtn = new RoundButton(16);
+        minBtn = new RoundButton(16);
         searchLabel = new javax.swing.JLabel();
         usernameTopBarLabel = new javax.swing.JLabel();
         searchTextField = new javax.swing.JTextField();
@@ -116,6 +128,53 @@ public class ClientDashboard extends javax.swing.JFrame {
         topbarPanel.setBackground(new java.awt.Color(20, 13, 0));
         topbarPanel.setPreferredSize(new java.awt.Dimension(0, 100));
 
+        topBar.setBackground(new java.awt.Color(0, 0, 0));
+        topBar.setPreferredSize(new java.awt.Dimension(500, 25));
+
+        closeBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        closeBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                closeBtnActionPerformed(evt);
+            }
+        });
+
+        maxBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        maxBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                maxBtnActionPerformed(evt);
+            }
+        });
+
+        minBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        minBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                minBtnActionPerformed(evt);
+            }
+        });
+
+        javax.swing.GroupLayout topBarLayout = new javax.swing.GroupLayout(topBar);
+        topBar.setLayout(topBarLayout);
+        topBarLayout.setHorizontalGroup(
+            topBarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(topBarLayout.createSequentialGroup()
+                .addGap(278, 278, 278)
+                .addComponent(minBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(maxBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(closeBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+        topBarLayout.setVerticalGroup(
+            topBarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, topBarLayout.createSequentialGroup()
+                .addGroup(topBarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(minBtn, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 22, Short.MAX_VALUE)
+                    .addComponent(closeBtn, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(maxBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap())
+        );
+
         searchLabel.setFont(new java.awt.Font("Lilita One", 1, 18)); // NOI18N
         searchLabel.setForeground(new java.awt.Color(255, 252, 232));
         searchLabel.setText("Search ");
@@ -123,12 +182,12 @@ public class ClientDashboard extends javax.swing.JFrame {
         usernameTopBarLabel.setBackground(new java.awt.Color(204, 151, 142));
         usernameTopBarLabel.setFont(new java.awt.Font("Lilita One", 1, 18)); // NOI18N
         usernameTopBarLabel.setForeground(new java.awt.Color(204, 151, 142));
-        usernameTopBarLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        usernameTopBarLabel.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
         usernameTopBarLabel.setText("Username ");
 
         searchTextField.setBackground(new java.awt.Color(255, 252, 232));
-        searchTextField.setFont(new java.awt.Font("Lilita One", 0, 18)); // NOI18N
-        searchTextField.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 2, true));
+        searchTextField.setFont(new java.awt.Font("Lilita One", 0, 14)); // NOI18N
+        searchTextField.setBorder(null);
         searchTextField.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 searchTextFieldActionPerformed(evt);
@@ -139,29 +198,26 @@ public class ClientDashboard extends javax.swing.JFrame {
         topbarPanel.setLayout(topbarPanelLayout);
         topbarPanelLayout.setHorizontalGroup(
             topbarPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(topbarPanelLayout.createSequentialGroup()
-                .addGap(22, 22, 22)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, topbarPanelLayout.createSequentialGroup()
+                .addContainerGap(22, Short.MAX_VALUE)
                 .addComponent(searchLabel)
-                .addGap(18, 18, 18)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(searchTextField, javax.swing.GroupLayout.PREFERRED_SIZE, 303, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGap(384, 384, 384)
                 .addComponent(usernameTopBarLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
+            .addComponent(topBar, javax.swing.GroupLayout.DEFAULT_SIZE, 905, Short.MAX_VALUE)
         );
         topbarPanelLayout.setVerticalGroup(
             topbarPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(topbarPanelLayout.createSequentialGroup()
-                .addGroup(topbarPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(topbarPanelLayout.createSequentialGroup()
-                        .addGap(14, 14, 14)
-                        .addComponent(usernameTopBarLabel))
-                    .addGroup(topbarPanelLayout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(searchLabel))
-                    .addGroup(topbarPanelLayout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(searchTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(15, Short.MAX_VALUE))
+                .addComponent(topBar, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(topbarPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(searchLabel)
+                    .addComponent(usernameTopBarLabel)
+                    .addComponent(searchTextField, javax.swing.GroupLayout.PREFERRED_SIZE, 21, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(8, 8, 8))
         );
 
         tableScrollPanel.setBackground(new java.awt.Color(255, 252, 232));
@@ -322,42 +378,39 @@ public class ClientDashboard extends javax.swing.JFrame {
         clientBodyPanel.setLayout(clientBodyPanelLayout);
         clientBodyPanelLayout.setHorizontalGroup(
             clientBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(topbarPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 1000, Short.MAX_VALUE)
+            .addComponent(topbarPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 905, Short.MAX_VALUE)
             .addGroup(clientBodyPanelLayout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(clientBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(clientBodyPanelLayout.createSequentialGroup()
-                        .addComponent(tableScrollPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 641, Short.MAX_VALUE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(clientBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(mySequenceButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(addSequenceButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(editSequenceButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(deleteSequenceButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addGroup(clientBodyPanelLayout.createSequentialGroup()
-                                .addGroup(clientBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                    .addComponent(sequenceNameLabel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(sequenceLabel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addGroup(clientBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(sequenceNameTextField, javax.swing.GroupLayout.DEFAULT_SIZE, 237, Short.MAX_VALUE)
-                                    .addComponent(sequenceTextField, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))))
+                .addGroup(clientBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(clientBodyPanelLayout.createSequentialGroup()
                         .addComponent(exportCSVButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(visualiseSequenceButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(visualiseSequenceButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(tableScrollPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(clientBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(mySequenceButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(addSequenceButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(editSequenceButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(deleteSequenceButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(clientBodyPanelLayout.createSequentialGroup()
+                        .addGroup(clientBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(sequenceNameLabel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(sequenceLabel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(logOutButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                        .addGroup(clientBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(sequenceNameTextField, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(sequenceTextField, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                    .addComponent(logOutButton, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
         );
         clientBodyPanelLayout.setVerticalGroup(
             clientBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(clientBodyPanelLayout.createSequentialGroup()
-                .addComponent(topbarPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(4, 4, 4)
+                .addComponent(topbarPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(clientBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(clientBodyPanelLayout.createSequentialGroup()
-                        .addGap(36, 36, 36)
                         .addGroup(clientBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(sequenceNameTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(sequenceNameLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -372,26 +425,27 @@ public class ClientDashboard extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(editSequenceButton, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(deleteSequenceButton, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 129, Short.MAX_VALUE))
-                    .addComponent(tableScrollPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(deleteSequenceButton, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(tableScrollPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 379, Short.MAX_VALUE))
+                .addGap(61, 61, 61)
                 .addGroup(clientBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(exportCSVButton, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(logOutButton, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(visualiseSequenceButton, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(8, 8, 8))
+                    .addComponent(visualiseSequenceButton, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(exportCSVButton, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap())
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(clientBodyPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 1000, Short.MAX_VALUE)
+            .addComponent(clientBodyPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 905, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(clientBodyPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 600, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(clientBodyPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 571, Short.MAX_VALUE)
+                .addGap(6, 6, 6))
         );
 
         pack();
@@ -423,46 +477,54 @@ public class ClientDashboard extends javax.swing.JFrame {
 
     private void addNewSequences() throws NumberFormatException, HeadlessException {
         Sequence sequence = getValueFromTextField();
+        if (sequence.getSequence().isEmpty() || sequence.getSequenceName().isEmpty()) {
+            showMessageDialog("Please enter Name and sequence");
 
-        try {
-            int rowCount = sequencedao.addSequence(sequence);
-            if (rowCount >= 1) {
-                showMessageDialog("Sequence Successfully added");
-                resetForm();
-                displayMySequences();
-            } else {
-                showMessageDialog("Something went wrong");
+        } else {
+            try {
+                int rowCount = sequencedao.addSequence(sequence);
+                if (rowCount >= 1) {
+                    showMessageDialog("Sequence Successfully added");
+                    resetForm();
+                    displayMySequences();
+                } else {
+                    showMessageDialog("Something went wrong");
+                }
+            } catch (SQLException | ClassNotFoundException | NumberFormatException e) {
+                e.printStackTrace();
+                showMessageDialog("Sequence with name: " + sequence.getSequenceName() + "already exists");
             }
-        } catch (SQLException | ClassNotFoundException | NumberFormatException e) {
-            e.printStackTrace();
-            showMessageDialog("Sequence with name: " + sequence.getSequenceName() + "already exists");
         }
     }
 
     private void updateSequence() throws NumberFormatException {
-        try {
-            int selectedRow = tablePanel.getSelectedRow();
-            int id = (int) tablePanel.getValueAt(selectedRow, 0);
-            Sequence sequence = sequencedao.getSequenceById(id);
-            if (editSequenceButton.getText().equals("Edit Sequence")) {
-                editSequenceButton.setText("Update Sequence");
-                sequenceNameTextField.setText(sequence.getSequenceName());
-                sequenceTextField.setText(sequence.getSequence());
-            } else if (editSequenceButton.getText().equals("Update Sequence")) {
-                sequence.setSequenceName(sequenceNameTextField.getText());
-                sequence.setSequence(sequenceTextField.getText());
-                int rowCount = sequencedao.updateSequence(sequence);
-                if (rowCount >= 1) {
-                    showMessageDialog("Sequence at " + sequence.getSeqId() + " is updated successfully");
-                    resetForm();
-                    displayMySequences();
-                    editSequenceButton.setText("Edit Sequence");
-                } else {
-                    showMessageDialog("Something went wrong");
+        int selectedRow = tablePanel.getSelectedRow();
+        if (selectedRow >= 0) {
+            try {
+                int id = (int) tablePanel.getValueAt(selectedRow, 0);
+                Sequence sequence = sequencedao.getSequenceById(id);
+                if (editSequenceButton.getText().equals("Edit Sequence")) {
+                    editSequenceButton.setText("Update Sequence");
+                    sequenceNameTextField.setText(sequence.getSequenceName());
+                    sequenceTextField.setText(sequence.getSequence());
+                } else if (editSequenceButton.getText().equals("Update Sequence")) {
+                    sequence.setSequenceName(sequenceNameTextField.getText());
+                    sequence.setSequence(sequenceTextField.getText());
+                    int rowCount = sequencedao.updateSequence(sequence);
+                    if (rowCount >= 1) {
+                        showMessageDialog("Sequence at " + sequence.getSeqId() + " is updated successfully");
+                        resetForm();
+                        displayMySequences();
+                        editSequenceButton.setText("Edit Sequence");
+                    } else {
+                        showMessageDialog("Something went wrong");
+                    }
                 }
+            } catch (SQLException | ClassNotFoundException e) {
+                showMessageDialog(e.getMessage());
             }
-        } catch (SQLException | ClassNotFoundException e) {
-            showMessageDialog(e.getMessage());
+        }else{
+            showMessageDialog("Please select atleast one row");
         }
 
     }
@@ -488,18 +550,23 @@ public class ClientDashboard extends javax.swing.JFrame {
 
     private void deleteSequence() {
         int selectedRow = tablePanel.getSelectedRow();
-        int id = (int) tablePanel.getValueAt(selectedRow, 0);
-        try {
-            Sequence sequence = sequencedao.getSequenceById(id);
-            if (sequence != null) {
-                int rowCount = sequencedao.deleteSequence(id);
-                if (rowCount >= 1) {
-                    showMessageDialog("Sequence with id: " + sequence.getSeqId() + " removed successfully");
-                    displayMySequences();
+
+        if (selectedRow > -1) {
+            try {
+                int id = (int) tablePanel.getValueAt(selectedRow, 0);
+                Sequence sequence = sequencedao.getSequenceById(id);
+                if (sequence != null) {
+                    int rowCount = sequencedao.deleteSequence(id);
+                    if (rowCount >= 1) {
+                        showMessageDialog("Sequence with id: " + sequence.getSeqId() + " removed successfully");
+                        displayMySequences();
+                    }
                 }
+            } catch (SQLException | ClassNotFoundException e) {
+                showMessageDialog(e.getMessage());
             }
-        } catch (SQLException | ClassNotFoundException e) {
-            showMessageDialog(e.getMessage());
+        } else {
+            showMessageDialog("Please select atleast one row");
         }
 
     }
@@ -594,6 +661,26 @@ public class ClientDashboard extends javax.swing.JFrame {
         deleteSequence();
     }//GEN-LAST:event_deleteSequenceButtonActionPerformed
 
+    private void closeBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_closeBtnActionPerformed
+        // TODO add your handling code here:
+        dispose();
+        System.exit(0);
+    }//GEN-LAST:event_closeBtnActionPerformed
+
+    private void maxBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_maxBtnActionPerformed
+        int state = getExtendedState();
+        if ((state & JFrame.MAXIMIZED_BOTH) == JFrame.MAXIMIZED_BOTH) {
+            setExtendedState(JFrame.NORMAL); // restore
+        } else {
+            setExtendedState(JFrame.MAXIMIZED_BOTH); // maximize
+        }
+    }//GEN-LAST:event_maxBtnActionPerformed
+
+    private void minBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_minBtnActionPerformed
+        // TODO add your handling code here:
+        setState(ICONIFIED);
+    }//GEN-LAST:event_minBtnActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -601,10 +688,13 @@ public class ClientDashboard extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton addSequenceButton;
     private javax.swing.JPanel clientBodyPanel;
+    private javax.swing.JButton closeBtn;
     private javax.swing.JButton deleteSequenceButton;
     private javax.swing.JButton editSequenceButton;
     private javax.swing.JButton exportCSVButton;
     private javax.swing.JButton logOutButton;
+    private javax.swing.JButton maxBtn;
+    private javax.swing.JButton minBtn;
     private javax.swing.JButton mySequenceButton;
     private javax.swing.JLabel searchLabel;
     private javax.swing.JTextField searchTextField;
@@ -614,6 +704,7 @@ public class ClientDashboard extends javax.swing.JFrame {
     private javax.swing.JTextField sequenceTextField;
     private javax.swing.JTable tablePanel;
     private javax.swing.JScrollPane tableScrollPanel;
+    private javax.swing.JPanel topBar;
     private javax.swing.JPanel topbarPanel;
     private javax.swing.JLabel usernameTopBarLabel;
     private javax.swing.JButton visualiseSequenceButton;

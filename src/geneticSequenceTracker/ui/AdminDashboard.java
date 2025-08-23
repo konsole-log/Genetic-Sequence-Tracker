@@ -8,6 +8,8 @@ import geneticSequenceTracker.DAO.SequenceDAO;
 import geneticSequenceTracker.DAO.UserDAO;
 import geneticSequenceTracker.model.Sequence;
 import geneticSequenceTracker.model.User;
+import static geneticSequenceTracker.ui.CustomTopBar.initTopBar;
+import static geneticSequenceTracker.ui.CustomTopBar.makePanelDraggable;
 import java.awt.Font;
 import java.awt.HeadlessException;
 import java.io.BufferedWriter;
@@ -17,6 +19,7 @@ import java.util.List;
 import javax.swing.table.DefaultTableModel;
 import java.sql.SQLException;
 import javax.swing.BorderFactory;
+import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
@@ -43,8 +46,13 @@ public class AdminDashboard extends javax.swing.JFrame {
         this.user = user;
         this.userDao = userDao;
         this.sequenceDao = sequenceDao;
+        setUndecorated(true);
         initComponents();
         setLocationRelativeTo(null);
+        initTopBar(closeBtn, minBtn, maxBtn, topBar);
+        CustomTopBar.makeResizable(this);
+
+        makePanelDraggable(topBar, this);
         setUpUserTable();
         setUpSequenceTable();
         centerCols(userTable);
@@ -67,7 +75,11 @@ public class AdminDashboard extends javax.swing.JFrame {
 
         adminBodyPanel = new javax.swing.JPanel();
         adminTopPanel = new javax.swing.JPanel();
-        adminNameLabel = new javax.swing.JLabel();
+        topBar = new javax.swing.JPanel();
+        closeBtn = new RoundButton(16);
+        maxBtn = new RoundButton(16);
+        minBtn = new RoundButton(16);
+        adminNameLabel = new javax.swing.JTextField();
         roleLabel = new javax.swing.JLabel();
         roleTextField = new javax.swing.JTextField();
         removeUserButton = new javax.swing.JButton();
@@ -102,25 +114,76 @@ public class AdminDashboard extends javax.swing.JFrame {
         adminTopPanel.setBackground(new java.awt.Color(0, 0, 0));
         adminTopPanel.setPreferredSize(new java.awt.Dimension(900, 50));
 
-        adminNameLabel.setFont(new java.awt.Font("Lilita One", 0, 14)); // NOI18N
+        topBar.setBackground(new java.awt.Color(0, 0, 0));
+        topBar.setPreferredSize(new java.awt.Dimension(500, 25));
+
+        closeBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        closeBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                closeBtnActionPerformed(evt);
+            }
+        });
+
+        maxBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        maxBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                maxBtnActionPerformed(evt);
+            }
+        });
+
+        minBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        minBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                minBtnActionPerformed(evt);
+            }
+        });
+
+        javax.swing.GroupLayout topBarLayout = new javax.swing.GroupLayout(topBar);
+        topBar.setLayout(topBarLayout);
+        topBarLayout.setHorizontalGroup(
+            topBarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(topBarLayout.createSequentialGroup()
+                .addGap(278, 278, 278)
+                .addComponent(minBtn, javax.swing.GroupLayout.DEFAULT_SIZE, 236, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(maxBtn, javax.swing.GroupLayout.DEFAULT_SIZE, 236, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(closeBtn, javax.swing.GroupLayout.DEFAULT_SIZE, 238, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+        topBarLayout.setVerticalGroup(
+            topBarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, topBarLayout.createSequentialGroup()
+                .addGroup(topBarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(minBtn, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 22, Short.MAX_VALUE)
+                    .addComponent(closeBtn, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(maxBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap())
+        );
+
+        adminNameLabel.setBackground(new java.awt.Color(0, 0, 0));
+        adminNameLabel.setFont(new java.awt.Font("JetBrains Mono", 0, 12)); // NOI18N
         adminNameLabel.setForeground(new java.awt.Color(255, 252, 232));
-        adminNameLabel.setText("Admin Name");
+        adminNameLabel.setText("jTextField1");
+        adminNameLabel.setBorder(null);
 
         javax.swing.GroupLayout adminTopPanelLayout = new javax.swing.GroupLayout(adminTopPanel);
         adminTopPanel.setLayout(adminTopPanelLayout);
         adminTopPanelLayout.setHorizontalGroup(
             adminTopPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, adminTopPanelLayout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(adminNameLabel)
-                .addGap(25, 25, 25))
+            .addComponent(topBar, javax.swing.GroupLayout.DEFAULT_SIZE, 1006, Short.MAX_VALUE)
+            .addGroup(adminTopPanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(adminNameLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 136, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         adminTopPanelLayout.setVerticalGroup(
             adminTopPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, adminTopPanelLayout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(adminNameLabel)
-                .addContainerGap())
+            .addGroup(adminTopPanelLayout.createSequentialGroup()
+                .addComponent(topBar, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(adminNameLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         roleLabel.setBackground(new java.awt.Color(255, 252, 232));
@@ -333,7 +396,7 @@ public class AdminDashboard extends javax.swing.JFrame {
                     .addComponent(sequenceTableLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(userTableLabel, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(userTableScrollPane, javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(sequencescrollPane, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 467, Short.MAX_VALUE))
+                    .addComponent(sequencescrollPane, javax.swing.GroupLayout.Alignment.LEADING))
                 .addGroup(adminBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(adminBodyPanelLayout.createSequentialGroup()
                         .addGap(11, 11, 11)
@@ -377,8 +440,8 @@ public class AdminDashboard extends javax.swing.JFrame {
         adminBodyPanelLayout.setVerticalGroup(
             adminBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(adminBodyPanelLayout.createSequentialGroup()
-                .addComponent(adminTopPanel, 34, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(adminTopPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 67, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(4, 4, 4)
                 .addComponent(userTableLabel)
                 .addGap(2, 2, 2)
                 .addGroup(adminBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -398,7 +461,7 @@ public class AdminDashboard extends javax.swing.JFrame {
                         .addGroup(adminBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(updateroleButton, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(removeUserButton, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(0, 66, Short.MAX_VALUE)))
+                        .addGap(0, 50, Short.MAX_VALUE)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(adminBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(adminBodyPanelLayout.createSequentialGroup()
@@ -421,7 +484,7 @@ public class AdminDashboard extends javax.swing.JFrame {
                             .addComponent(addSequenceButton, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(removeSequenceButton, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(updateSequenceButton, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 37, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 22, Short.MAX_VALUE)
                         .addComponent(exportCSVButton, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(adminBodyPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -546,9 +609,8 @@ public class AdminDashboard extends javax.swing.JFrame {
     }
 
     private void updateRole() throws NumberFormatException {
-
+        int selectedRow = userTable.getSelectedRow();
         try {
-            int selectedRow = userTable.getSelectedRow();
             if (selectedRow <= 0) {
                 showMessageDialog("Please Select A Row First");
             } else {
@@ -646,29 +708,33 @@ public class AdminDashboard extends javax.swing.JFrame {
     }
 
     private void updateSequence() throws NumberFormatException {
-        try {
-            int selectedRow = sequenceTable.getSelectedRow();
-            int id = (int) sequenceTable.getValueAt(selectedRow, 0);
-            Sequence sequence = sequenceDao.getSequenceById(id);
-            if (updateSequenceButton.getText().equals("Update Sequence")) {
-                updateSequenceButton.setText("Confirm Update?");
-                sequenceNameTextField.setText(sequence.getSequenceName());
-                sequenceTextField.setText(sequence.getSequence());
-            } else if (updateSequenceButton.getText().equals("Confirm Update?")) {
-                sequence.setSequenceName(sequenceNameTextField.getText());
-                sequence.setSequence(sequenceTextField.getText());
-                int rowCount = sequenceDao.updateSequence(sequence);
-                if (rowCount >= 1) {
-                    showMessageDialog("Sequence at " + sequence.getSeqId() + " is updated successfully");
-                    resetForm();
-                    findAllSequence();
-                    updateSequenceButton.setText("Edit Sequence");
-                } else {
-                    showMessageDialog("Something went wrong");
+        int selectedRow = sequenceTable.getSelectedRow();
+        if (selectedRow >= 0) {
+            try {
+                int id = (int) sequenceTable.getValueAt(selectedRow, 0);
+                Sequence sequence = sequenceDao.getSequenceById(id);
+                if (updateSequenceButton.getText().equals("Update Sequence")) {
+                    updateSequenceButton.setText("Confirm Update?");
+                    sequenceNameTextField.setText(sequence.getSequenceName());
+                    sequenceTextField.setText(sequence.getSequence());
+                } else if (updateSequenceButton.getText().equals("Confirm Update?")) {
+                    sequence.setSequenceName(sequenceNameTextField.getText());
+                    sequence.setSequence(sequenceTextField.getText());
+                    int rowCount = sequenceDao.updateSequence(sequence);
+                    if (rowCount >= 1) {
+                        showMessageDialog("Sequence at " + sequence.getSeqId() + " is updated successfully");
+                        resetForm();
+                        findAllSequence();
+                        updateSequenceButton.setText("Edit Sequence");
+                    } else {
+                        showMessageDialog("Something went wrong");
+                    }
                 }
+            } catch (SQLException | ClassNotFoundException e) {
+                showMessageDialog(e.getMessage());
             }
-        } catch (SQLException | ClassNotFoundException e) {
-            showMessageDialog(e.getMessage());
+        } else {
+            showMessageDialog("Please select atleast one row");
         }
 
     }
@@ -761,7 +827,7 @@ public class AdminDashboard extends javax.swing.JFrame {
             try {
                 List<Sequence> sequences = sequenceDao.search(searchSequenceTextField.getText());
                 for (Sequence sequence : sequences) {
-                    Object[] row = {sequence.getSeqId(), sequence.getSequenceName(), sequence.getSequence(),sequence.getSequenceOwner()};
+                    Object[] row = {sequence.getSeqId(), sequence.getSequenceName(), sequence.getSequence(), sequence.getSequenceOwner()};
                     sequencemodel.addRow(row);
                 }
             } catch (SQLException | ClassNotFoundException e) {
@@ -789,11 +855,32 @@ public class AdminDashboard extends javax.swing.JFrame {
 
         // TODO add your handling code here:
         LoginFrame lg = new LoginFrame();
-        
-        showMessageDialog("BYE BYE "+user.getUsername());
+
+        showMessageDialog("BYE BYE " + user.getUsername());
         dispose();
         lg.setVisible(true);
     }//GEN-LAST:event_logOutButtonActionPerformed
+
+    private void closeBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_closeBtnActionPerformed
+        // TODO add your handling code here:
+        dispose();
+        System.exit(0);
+
+    }//GEN-LAST:event_closeBtnActionPerformed
+
+    private void maxBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_maxBtnActionPerformed
+        int state = getExtendedState();
+        if ((state & JFrame.MAXIMIZED_BOTH) == JFrame.MAXIMIZED_BOTH) {
+            setExtendedState(JFrame.NORMAL); // restore
+        } else {
+            setExtendedState(JFrame.MAXIMIZED_BOTH); // maximize
+        }
+    }//GEN-LAST:event_maxBtnActionPerformed
+
+    private void minBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_minBtnActionPerformed
+        // TODO add your handling code here:
+        setState(ICONIFIED);
+    }//GEN-LAST:event_minBtnActionPerformed
 
     /**
      * @param args the command line arguments
@@ -802,12 +889,15 @@ public class AdminDashboard extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton addSequenceButton;
     private javax.swing.JPanel adminBodyPanel;
-    private javax.swing.JLabel adminNameLabel;
+    private javax.swing.JTextField adminNameLabel;
     private javax.swing.JLabel adminSearchLabel;
     private javax.swing.JLabel adminSearchLabel1;
     private javax.swing.JPanel adminTopPanel;
+    private javax.swing.JButton closeBtn;
     private javax.swing.JButton exportCSVButton;
     private javax.swing.JButton logOutButton;
+    private javax.swing.JButton maxBtn;
+    private javax.swing.JButton minBtn;
     private javax.swing.JButton removeSequenceButton;
     private javax.swing.JButton removeUserButton;
     private javax.swing.JLabel roleLabel;
@@ -821,6 +911,7 @@ public class AdminDashboard extends javax.swing.JFrame {
     private javax.swing.JLabel sequenceTableLabel;
     private javax.swing.JTextField sequenceTextField;
     private javax.swing.JScrollPane sequencescrollPane;
+    private javax.swing.JPanel topBar;
     private javax.swing.JButton updateSequenceButton;
     private javax.swing.JButton updateroleButton;
     private javax.swing.JTable userTable;

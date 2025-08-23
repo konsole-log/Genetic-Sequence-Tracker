@@ -9,11 +9,9 @@
             <file>file:/C:/Anush/GeneticSequenceTracker/src/geneticSequenceTracker/ui/AdminDashboard.java</file>
             <file>file:/C:/Anush/GeneticSequenceTracker/src/geneticSequenceTracker/model/Sequence.java</file>
             <file>file:/C:/Anush/GeneticSequenceTracker/src/geneticSequenceTracker/model/User.java</file>
-            <file>file:/C:/Anush/GeneticSequenceTracker/src/geneticSequenceTracker/DAOImpl/UserDAOImpl.java</file>
+            <file>file:/C:/Anush/GeneticSequenceTracker/src/geneticSequenceTracker/ui/RoundButton.java</file>
+            <file>file:/C:/Anush/GeneticSequenceTracker/src/geneticSequenceTracker/ui/CustomTopBar.java</file>
             <file>file:/C:/Anush/GeneticSequenceTracker/src/geneticSequenceTracker/ui/ClientDashboard.java</file>
-            <file>file:/C:/Anush/GeneticSequenceTracker/src/geneticSequenceTracker/DAOImpl/SequenceDAOImpl.java</file>
-            <file>file:/C:/Anush/GeneticSequenceTracker/src/geneticSequenceTracker/DAO/SequenceDAO.java</file>
-            <file>file:/C:/Anush/GeneticSequenceTracker/src/geneticSequenceTracker/DAO/UserDAO.java</file>
         </group>
     </open-files>
 </project-private>
